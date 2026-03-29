@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Assessment — CareerGuide</title>
+  <meta name="description" content="Rate your skill proficiency to get personalized job recommendations." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="api.js"></script>
+  <style>
+    .onboarding-header {
+      text-align: center; padding: 40px 24px 32px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(16,185,129,0.05));
+      border-bottom: 1px solid var(--border); margin-bottom: 32px;
+    }
+    .onboarding-header h1 { font-size: 30px; font-weight: 800; }
+    .onboarding-header p { color: var(--text-secondary); font-size: 15px; margin-top: 8px; }
+    .progress-steps { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
+    .progress-step { height: 4px; width: 32px; border-radius: 2px; background: rgba(255,255,255,0.1); }
+    .progress-step.active { background: var(--accent); }
+    .quiz-container { max-width: 720px; margin: 0 auto; padding: 0 24px 60px; }
+  </style>
+</head>
+<body>
+  <div class="onboarding-header">
+    <div style="font-size:40px;margin-bottom:8px;">🎓</div>
+    <h1>Skill Assessment Quiz</h1>
+    <p>Rate your proficiency in each skill. This helps us build your personalized career recommendations.</p>
+    <div class="progress-steps" id="progressSteps"></div>
+  </div>
+
+  <div class="quiz-container">
+    <div id="alert" class="alert alert-error"></div>
+    <form id="quizForm">
+      <div id="quizSections"></div>
+      <div class="mt-24">
+        <button id="submitBtn" type="submit" class="btn btn-primary btn-full btn-lg">
+          Complete Assessment &amp; Get Recommendations →
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    requireAuth();
+
+    const DOMAINS = {
+      'Information Technology': ['Python','Java','JavaScript','SQL','Git','REST APIs','Docker','Machine Learning','Spring Boot','Cloud AWS'],
+      'Business & Finance': ['Financial Analysis','Excel','Power BI','Project Management','Agile','Data Analysis'],
+      'Data Science': ['Python','R','Statistics','Machine Learning','Data Visualization','Tableau'],
+      'Design': ['Figma','UI/UX Design','Prototyping','User Research','Wireframing'],
+    };
+
+    const allSkills = [];
+    Object.entries(DOMAINS).forEach(([domain, skills]) => {
+      skills.forEach(skill => {
+        if (allSkills.length < 20) allSkills.push({ domain, skill });
+      });
+    });
+    // Ensure exactly 20
+    while (allSkills.length > 20) allSkills.pop();
+
+    // Progress indicators
+    const progressEl = document.getElementById('progressSteps');
+    for (let i = 0; i < 4; i++) {
+      const s = document.createElement('div');
+      s.className = 'progress-step' + (i === 0 ? ' active' : '');
+      progressEl.appendChild(s);
+    }
+
+    // Build quiz sections grouped by domain
+    const sectionsEl = document.getElementById('quizSections');
+    const grouped = {};
+    allSkills.forEach(({ domain, skill }) => {
+      if (!grouped[domain]) grouped[domain] = [];
+      grouped[domain].push(skill);
+    });
+
+    let globalIdx = 0;
+    Object.entries(grouped).forEach(([domain, skills]) => {
+      const section = document.createElement('div');
+      section.className = 'quiz-section';
+      section.innerHTML = `<div class="quiz-section-title">📁 ${domain}</div>`;
+
+      skills.forEach(skill => {
+        const idx = globalIdx++;
+        const item = document.createElement('div');
+        item.className = 'quiz-item card card-body';
+        item.style.marginBottom = '12px';
+        item.innerHTML = `
+          <label for="skill_${idx}">
+            Rate your proficiency in <strong style="color:var(--text-primary)">${skill}</strong>
+            <span class="quiz-value-display" id="val_${idx}">0</span>
+          </label>
+          <input type="range" id="skill_${idx}" min="0" max="10" value="0"
+            data-skill="${skill}" data-domain="${domain}"
+            oninput="document.getElementById('val_${idx}').textContent=this.value" />
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:4px;">
+            <span>No experience</span><span>Beginner</span><span>Intermediate</span><span>Advanced</span><span>Expert</span>
+          </div>
+        `;
+        section.appendChild(item);
+      });
+
+      sectionsEl.appendChild(section);
+    });
+
+    // Update progress dots as user scrolls
+    const sections = document.querySelectorAll('.quiz-section');
+    const dots = document.querySelectorAll('.progress-step');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = Array.from(sections).indexOf(entry.target);
+          dots.forEach((d, i) => d.classList.toggle('active', i <= idx));
+        }
+      });
+    }, { threshold: 0.3 });
+    sections.forEach(s => observer.observe(s));
+
+    document.getElementById('quizForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Generating your recommendations…';
+
+      const answers = Array.from(document.querySelectorAll('input[type=range]'))
+        .map(input => ({
+          skillName: input.dataset.skill,
+          proficiency: parseFloat(input.value)
+        }))
+        .filter(a => a.proficiency > 0);
+
+      try {
+        await api.submitQuiz(answers);
+        localStorage.setItem('onboarding_complete', 'true');
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        showAlert('alert', err.message || 'Failed to submit quiz. Please try again.');
+        btn.disabled = false;
+        btn.innerHTML = 'Complete Assessment &amp; Get Recommendations →';
+      }
+    });
+  </script>
+</body>
+</html>

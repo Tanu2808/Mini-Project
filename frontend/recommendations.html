@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Recommendations — CareerGuide</title>
+  <meta name="description" content="Your top 5 personalized job recommendations based on SGI analysis." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="api.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar-brand">🎯 CareerGuide</a>
+    <div class="navbar-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="recommendations.html" class="nav-link active">Jobs</a>
+      <a href="skill-gap.html" class="nav-link">Skills</a>
+      <a href="career-path.html" class="nav-link">Career Path</a>
+      <button class="btn-nav-logout" data-logout>Logout</button>
+    </div>
+  </nav>
+
+  <div class="container page-wrapper">
+    <div class="page-header flex-between" style="flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1>Job Recommendations</h1>
+        <p>Top 5 matches based on your Skill Gap Index (SGI). Lower SGI = better match.</p>
+      </div>
+      <button id="refreshBtn" class="btn btn-secondary" onclick="refreshAndLoad()">
+        🔄 Recalculate
+      </button>
+    </div>
+
+    <div id="alert" class="alert alert-error"></div>
+    <div id="loading" class="loading-state"><div class="loading-spinner"></div><p>Analyzing your skill profile…</p></div>
+    <div id="recsList" style="display:none; flex-direction:column; gap:20px;"></div>
+  </div>
+
+  <!-- Explain Modal -->
+  <div id="explainModal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Why This Job?</div>
+        <button class="modal-close" onclick="document.getElementById('explainModal').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <div class="loading-state"><div class="loading-spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    requireOnboarding();
+
+    async function loadRecs() {
+      try {
+        const recs = await api.getRecommendations();
+        document.getElementById('loading').style.display = 'none';
+        const list = document.getElementById('recsList');
+        list.style.display = 'flex';
+
+        if (!recs || recs.length === 0) {
+          list.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-title">No recommendations yet</div><div class="empty-desc">Click Recalculate to generate your job matches.</div></div>';
+          return;
+        }
+
+        list.innerHTML = recs.map((r, i) => {
+          const sgiFloat = parseFloat(r.sgiScore || 1);
+          const { pct, cls } = formatSgi(sgiFloat);
+          const fillClass = pct >= 70 ? 'good' : pct >= 40 ? 'medium' : 'poor';
+          const matchedBadges = (r.matchedSkills || []).map(s => `<span class="badge badge-success">✓ ${s}</span>`).join('');
+          const missingBadges = (r.missingSkills || []).map(m => `<span class="badge badge-danger">+ ${m.name||m}</span>`).join('');
+          return `
+            <div class="job-card">
+              <div class="job-card-header">
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                    <span style="background:var(--accent-glow);color:var(--accent-light);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">${i+1}</span>
+                    <div class="job-title">${r.jobTitle}</div>
+                  </div>
+                  <div class="job-company">${r.company}</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <span class="badge badge-accent">${r.domain}</span>
+                  <div class="mt-8 font-bold text-sm ${cls}">${pct}% Ready</div>
+                  <div class="text-sm text-muted">SGI: ${sgiFloat.toFixed(3)}</div>
+                </div>
+              </div>
+
+              <div class="progress-container">
+                <div class="progress-label"><span>Readiness</span><span class="${cls}">${pct}%</span></div>
+                <div class="progress-bar">
+                  <div class="progress-fill ${fillClass}" style="width:${pct}%"></div>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <div class="text-sm text-muted mb-8" style="font-weight:600;">Matched Skills</div>
+                <div class="badges-wrap">${matchedBadges || '<span class="text-sm text-muted">None matched yet</span>'}</div>
+              </div>
+              <div style="margin-top:12px;">
+                <div class="text-sm text-muted mb-8" style="font-weight:600;">Skills to Develop</div>
+                <div class="badges-wrap">${missingBadges || '<span class="badge badge-success">🎉 All requirements met!</span>'}</div>
+              </div>
+
+              <div class="job-card-actions">
+                <button class="btn btn-primary btn-sm" onclick="openExplain('${r.jobId}', '${r.jobTitle.replace(/'/g,'')}')">
+                  💡 Why This Job?
+                </button>
+                <span class="text-sm text-muted">Confidence: ${Math.round(parseFloat(r.confidenceScore||0)*100)}%</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showAlert('alert', 'Failed to load recommendations: ' + err.message);
+      }
+    }
+
+    async function refreshAndLoad() {
+      const btn = document.getElementById('refreshBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Recalculating…';
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('recsList').style.display = 'none';
+      try {
+        await api.refreshRecommendations();
+        await loadRecs();
+      } catch (err) {
+        showAlert('alert', 'Recalculation failed: ' + err.message);
+        document.getElementById('loading').style.display = 'none';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 Recalculate';
+      }
+    }
+
+    async function openExplain(jobId, jobTitle) {
+      const modal = document.getElementById('explainModal');
+      const body = document.getElementById('modalBody');
+      document.getElementById('modalTitle').textContent = `Why "${jobTitle}"?`;
+      body.innerHTML = '<div class="loading-state"><div class="loading-spinner"></div></div>';
+      modal.classList.add('open');
+
+      try {
+        const r = await api.explainRecommendation(jobId);
+        const { pct, cls } = formatSgi(parseFloat(r.sgiScore || 1));
+        const matched = (r.matchedSkills || []).join(', ') || 'None';
+        const missing = (r.missingSkills || []).map(m => m.name||m).join(', ') || 'Nothing — you meet all requirements!';
+
+        body.innerHTML = `
+          <div style="text-align:center;margin-bottom:20px;">
+            <div style="font-size:40px;font-weight:800;color:var(--accent-light);">${pct}%</div>
+            <div style="color:var(--text-secondary);">Overall Readiness for this Role</div>
+            <div class="progress-bar mt-8"><div class="progress-fill ${pct>=70?'good':pct>=40?'medium':'poor'}" style="width:${pct}%"></div></div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:600;margin-bottom:8px;color:var(--success);">✅ Skills You Have</div>
+            <div class="badges-wrap">${(r.matchedSkills||[]).map(s=>`<span class="badge badge-success">${s}</span>`).join('') || '<span class="text-muted text-sm">None yet</span>'}</div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:600;margin-bottom:8px;color:var(--danger);">📚 Skills to Learn</div>
+            <div class="badges-wrap">${(r.missingSkills||[]).map(m=>`<span class="badge badge-danger">${m.name||m}</span>`).join('') || '<span class="badge badge-success">🎉 All met!</span>'}</div>
+          </div>
+          <hr class="divider"/>
+          <div style="background:var(--bg-card);border-radius:var(--radius-sm);padding:14px;font-size:13px;line-height:1.7;color:var(--text-secondary);">
+            ${r.explanation || 'Analysis complete.'}
+          </div>
+          <div style="margin-top:16px;font-size:12px;color:var(--text-muted);">
+            SGI Score: <strong>${parseFloat(r.sgiScore||1).toFixed(3)}</strong> &nbsp;|&nbsp;
+            Confidence: <strong>${Math.round(parseFloat(r.confidenceScore||0)*100)}%</strong>
+          </div>
+        `;
+      } catch (err) {
+        body.innerHTML = `<div class="alert alert-error show">${err.message}</div>`;
+      }
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('explainModal')) {
+        document.getElementById('explainModal').classList.remove('open');
+      }
+    }
+
+    loadRecs();
+  </script>
+</body>
+</html>

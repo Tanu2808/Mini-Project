@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerGuide — Job Skill Development System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="api.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!isLoggedIn()) { window.location.href = 'login.html'; return; }
+      if (!isOnboardingComplete()) { window.location.href = 'onboarding.html'; return; }
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="loading-state"><div class="loading-spinner"></div><p>Redirecting…</p></div>
+  </div>
+</body>
+</html>

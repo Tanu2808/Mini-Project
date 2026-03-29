@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Path — CareerGuide</title>
+  <meta name="description" content="Your domain career path showing completed and upcoming skills." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="api.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar-brand">🎯 CareerGuide</a>
+    <div class="navbar-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="recommendations.html" class="nav-link">Jobs</a>
+      <a href="skill-gap.html" class="nav-link">Skills</a>
+      <a href="career-path.html" class="nav-link active">Career Path</a>
+      <button class="btn-nav-logout" data-logout>Logout</button>
+    </div>
+  </nav>
+
+  <div class="container page-wrapper">
+    <div class="page-header">
+      <h1>🗺️ Career Path</h1>
+      <p>Your personalized domain roadmap — complete each skill to advance</p>
+    </div>
+
+    <div id="alert" class="alert alert-error"></div>
+    <div id="loading" class="loading-state"><div class="loading-spinner"></div><p>Loading your career path…</p></div>
+
+    <div id="content" style="display:none;">
+      <!-- Path Selection -->
+      <div id="pathSelector" style="margin-bottom:28px;display:flex;gap:10px;flex-wrap:wrap;"></div>
+
+      <!-- Progress Summary -->
+      <div class="stats-grid mb-24" id="statsRow">
+        <div class="stat-card"><div class="stat-value success" id="completedCount">0</div><div class="stat-label">Completed Steps</div></div>
+        <div class="stat-card"><div class="stat-value warning" id="remainingCount">0</div><div class="stat-label">Remaining Steps</div></div>
+        <div class="stat-card"><div class="stat-value accent" id="progressPct">0%</div><div class="stat-label">Path Progress</div></div>
+      </div>
+
+      <!-- Stepper -->
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <div class="section-title mb-8" id="pathTitle">Career Path</div>
+          <p class="section-subtitle" id="pathDesc"></p>
+          <div id="stepper" class="stepper mt-16"></div>
+        </div>
+        <div>
+          <div class="card card-body">
+            <div class="section-title mb-12">🎯 How to Progress</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+              <p>✅ <strong>Green steps</strong> — skills you already have in your profile</p>
+              <p style="margin-top:8px;">🔵 <strong>Blue step</strong> — your current focus skill</p>
+              <p style="margin-top:8px;">⬜ <strong>Grey steps</strong> — upcoming skills to learn</p>
+            </div>
+            <hr class="divider" />
+            <div class="section-title mb-12" style="font-size:14px;">📊 Skill Proficiency</div>
+            <div id="skillBars" class="bar-chart"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    requireOnboarding();
+
+    let allPaths = [];
+    let currentPathIndex = 0;
+    let userSkillNames = new Set();
+
+    async function loadCareerPaths() {
+      try {
+        const [profile, paths] = await Promise.all([
+          api.getProfile(),
+          api.getCareerPaths()
+        ]);
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+
+        userSkillNames = new Set(
+          (profile.skills || []).map(s => s.skillName.toLowerCase())
+        );
+        const profileMap = {};
+        (profile.skills || []).forEach(s => {
+          profileMap[s.skillName.toLowerCase()] = parseFloat(s.proficiencyWeight || 0);
+        });
+
+        allPaths = paths;
+
+        // Build selector tabs
+        const selector = document.getElementById('pathSelector');
+        paths.forEach((p, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-secondary btn-sm';
+          btn.textContent = p.title;
+          btn.id = `pathBtn_${i}`;
+          if (i === 0) btn.className = 'btn btn-primary btn-sm';
+          btn.onclick = () => selectPath(i, profileMap);
+          selector.appendChild(btn);
+        });
+
+        if (paths.length > 0) {
+          selectPath(0, profileMap);
+        } else {
+          document.getElementById('content').innerHTML = '<div class="empty-state"><div class="empty-icon">🗺️</div><div class="empty-title">No career paths available</div></div>';
+        }
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showAlert('alert', 'Failed to load career paths: ' + err.message);
+      }
+    }
+
+    function selectPath(idx, profileMap) {
+      currentPathIndex = idx;
+      document.querySelectorAll('[id^=pathBtn_]').forEach((b, i) => {
+        b.className = i === idx ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      });
+
+      const path = allPaths[idx];
+      const steps = path.skillSequence || [];
+
+      document.getElementById('pathTitle').textContent = path.title;
+      document.getElementById('pathDesc').textContent = path.description || '';
+
+      let completed = 0;
+      let currentStep = -1;
+
+      steps.forEach((skill, i) => {
+        const has = userSkillNames.has(skill.toLowerCase());
+        if (has) completed++;
+        else if (currentStep === -1) currentStep = i;
+      });
+
+      const remaining = steps.length - completed;
+      const pct = steps.length > 0 ? Math.round((completed / steps.length) * 100) : 0;
+
+      document.getElementById('completedCount').textContent = completed;
+      document.getElementById('remainingCount').textContent = remaining;
+      document.getElementById('progressPct').textContent = pct + '%';
+
+      // Build stepper
+      const stepperEl = document.getElementById('stepper');
+      stepperEl.innerHTML = steps.map((skill, i) => {
+        const has = userSkillNames.has(skill.toLowerCase());
+        const isCurrent = i === currentStep;
+        const dotClass = has ? 'completed' : isCurrent ? 'current' : 'pending';
+        const lineClass = has ? 'done' : '';
+        const icon = has ? '✓' : isCurrent ? '→' : (i + 1);
+        const isLast = i === steps.length - 1;
+        return `
+          <div class="step-item">
+            <div class="step-connector">
+              <div class="step-dot ${dotClass}">${icon}</div>
+              ${!isLast ? `<div class="step-line ${lineClass}"></div>` : ''}
+            </div>
+            <div class="step-content">
+              <div class="step-title ${has ? '' : isCurrent ? '' : 'pending'}">${skill}</div>
+              <div class="step-meta">${has ? '✅ Completed' : isCurrent ? '🎯 Your next skill to master' : '⏳ Upcoming'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Build skill mini bars for this path
+      const barsEl = document.getElementById('skillBars');
+      barsEl.innerHTML = steps.map(skill => {
+        const pctSkill = Math.round((profileMap[skill.toLowerCase()] || 0) * 100);
+        return `
+          <div class="bar-item">
+            <div class="bar-label" style="font-size:11px;">${skill}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pctSkill}%;"></div></div>
+            <div class="bar-value">${pctSkill}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    loadCareerPaths();
+  </script>
+</body>
+</html>

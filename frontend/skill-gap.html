@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Gap Analysis — CareerGuide</title>
+  <meta name="description" content="Visualize your current skills and discover what to learn next." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="api.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar-brand">🎯 CareerGuide</a>
+    <div class="navbar-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="recommendations.html" class="nav-link">Jobs</a>
+      <a href="skill-gap.html" class="nav-link active">Skills</a>
+      <a href="career-path.html" class="nav-link">Career Path</a>
+      <button class="btn-nav-logout" data-logout>Logout</button>
+    </div>
+  </nav>
+
+  <div class="container page-wrapper">
+    <div class="page-header">
+      <h1>📊 Skill Gap Analysis</h1>
+      <p>Your current skill proficiency and recommended skills to develop</p>
+    </div>
+
+    <div id="alert" class="alert alert-error"></div>
+    <div id="loading" class="loading-state"><div class="loading-spinner"></div><p>Analyzing your skill vectors…</p></div>
+
+    <div id="content" style="display:none;">
+      <div class="grid-2" style="gap:32px;margin-bottom:32px;">
+        <!-- Current Skills -->
+        <div>
+          <div class="section-title mb-8">🧠 Your Current Skills</div>
+          <p class="section-subtitle">Proficiency weights from your profile (higher = stronger)</p>
+          <div id="skillsChart" class="bar-chart"></div>
+          <div id="noSkills" class="empty-state" style="display:none;">
+            <div class="empty-icon">📋</div>
+            <div class="empty-title">No skills yet</div>
+            <div class="empty-desc">Complete the onboarding quiz to build your skill profile.</div>
+            <a href="onboarding.html" class="btn btn-primary mt-8">Take Assessment</a>
+          </div>
+        </div>
+
+        <!-- Recommended Skill List -->
+        <div>
+          <div class="section-title mb-8">📚 Recommended Skill List (RSL)</div>
+          <p class="section-subtitle">Missing skills ranked by importance across all job listings</p>
+          <div id="rslList" style="display:flex;flex-direction:column;gap:12px;"></div>
+          <div id="noGap" class="empty-state" style="display:none;">
+            <div class="empty-icon">🏆</div>
+            <div class="empty-title">No skill gaps found!</div>
+            <div class="empty-desc">You meet all requirements across current job listings.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="card card-body mt-24">
+        <div class="section-title mb-16">📈 Skill Coverage Summary</div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-value accent" id="totalSkills">0</div><div class="stat-label">Skills in Profile</div></div>
+          <div class="stat-card"><div class="stat-value warning" id="totalGap">0</div><div class="stat-label">Skills to Develop</div></div>
+          <div class="stat-card"><div class="stat-value success" id="avgProf">0%</div><div class="stat-label">Avg Proficiency</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    requireOnboarding();
+
+    const LEARN_LINKS = {
+      'Python': 'https://docs.python.org/3/tutorial/',
+      'Java': 'https://docs.oracle.com/javase/tutorial/',
+      'Machine Learning': 'https://developers.google.com/machine-learning/crash-course',
+      'SQL': 'https://www.w3schools.com/sql/',
+      'Docker': 'https://docs.docker.com/get-started/',
+    };
+
+    async function loadSkillGap() {
+      try {
+        const [profile, gap] = await Promise.all([
+          api.getProfile(),
+          api.getSkillGap()
+        ]);
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+
+        const skills = profile.skills || [];
+        document.getElementById('totalSkills').textContent = skills.length;
+        document.getElementById('totalGap').textContent = gap.length;
+
+        if (skills.length > 0) {
+          const avgProf = skills.reduce((s,sk) => s + parseFloat(sk.proficiencyWeight||0), 0) / skills.length;
+          document.getElementById('avgProf').textContent = Math.round(avgProf * 100) + '%';
+
+          // CSS horizontal bar chart
+          const sorted = [...skills].sort((a,b) => parseFloat(b.proficiencyWeight)-parseFloat(a.proficiencyWeight));
+          const chart = document.getElementById('skillsChart');
+          chart.innerHTML = sorted.map(sk => {
+            const pct = Math.round(parseFloat(sk.proficiencyWeight||0) * 100);
+            const clr = pct >= 70 ? 'var(--success)' : pct >= 40 ? 'var(--warning)' : 'var(--accent)';
+            return `
+              <div class="bar-item">
+                <div class="bar-label">${sk.skillName}</div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${pct}%;background:${clr};"></div>
+                </div>
+                <div class="bar-value">${pct}%</div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          document.getElementById('skillsChart').style.display = 'none';
+          document.getElementById('noSkills').style.display = 'block';
+        }
+
+        // RSL - Recommended Skill List
+        if (gap && gap.length > 0) {
+          const maxImportance = gap[0].importance || 1;
+          const rsl = document.getElementById('rslList');
+          rsl.innerHTML = gap.slice(0, 15).map((g, i) => {
+            const importance = g.importance || 0;
+            const pct = Math.round((importance / maxImportance) * 100);
+            const learnUrl = LEARN_LINKS[g.name] || `https://www.google.com/search?q=learn+${encodeURIComponent(g.name)}`;
+            return `
+              <div class="card card-body" style="padding:16px;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                  <span style="background:var(--danger-bg);color:var(--danger);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">${i+1}</span>
+                  <strong style="flex:1">${g.name}</strong>
+                  <a href="${learnUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-success">📖 Learn</a>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill poor" style="width:${pct}%;background:linear-gradient(90deg,var(--warning),#fbbf24);"></div>
+                </div>
+                <div class="text-sm text-muted mt-8">Demand score: ${importance.toFixed(1)}</div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          document.getElementById('rslList').style.display = 'none';
+          document.getElementById('noGap').style.display = 'block';
+        }
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showAlert('alert', 'Failed to load skill data: ' + err.message);
+      }
+    }
+
+    loadSkillGap();
+  </script>
+</body>
+</html>
