@@ -3,20 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CareerGuide — Job Skill Development System</title>
+  <title>CareerGuide — AI-Powered Career Development</title>
+  <meta name="description" content="AI-powered job skill development and career guidance with skill gap analysis." />
   <link rel="stylesheet" href="style.css" />
-  <script src="api.js" defer></script>
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      if (!isLoggedIn()) { window.location.href = 'login.html'; return; }
-      if (!isOnboardingComplete()) { window.location.href = 'onboarding.html'; return; }
-      window.location.href = 'dashboard.html';
-    });
-  </script>
+  <script src="api.js"></script>
 </head>
 <body>
-  <div class="auth-wrapper">
-    <div class="loading-state"><div class="loading-spinner"></div><p>Redirecting…</p></div>
+  <div class="auth-wrapper" style="background:linear-gradient(135deg,#0f0f1a 0%,#1a0f2e 50%,#0f1a1a 100%);">
+    <div class="auth-card" style="max-width:480px;text-align:center;">
+      <div style="font-size:56px;margin-bottom:16px;animation:pulse 2s infinite;">🎯</div>
+      <h1 class="auth-title" style="font-size:32px;">CareerGuide</h1>
+      <p class="auth-subtitle" style="font-size:15px;line-height:1.7;margin-bottom:32px;">
+        AI-powered skill gap analysis and personalized career recommendations. 
+        Get matched to jobs based on your actual skill vector.
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <a href="login.html" class="btn btn-primary btn-lg" style="text-decoration:none;text-align:center;">
+          Sign In to Your Account →
+        </a>
+        <a href="register.html" class="btn btn-secondary btn-lg" style="text-decoration:none;text-align:center;">
+          Create New Account
+        </a>
+      </div>
+
+      <div style="margin-top:32px;padding:20px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:12px;font-size:12px;color:var(--text-secondary);">
+        <strong style="color:var(--accent-light);">Quick Demo:</strong>
+        <code style="color:var(--text-primary);display:block;margin-top:8px;">test@niet.co.in / Test@1234</code>
+      </div>
+
+      <div class="mt-24" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:center;">
+        <div>
+          <div style="font-size:24px;">🔍</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Skill Gap Analysis</div>
+        </div>
+        <div>
+          <div style="font-size:24px;">💼</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Job Matching</div>
+        </div>
+        <div>
+          <div style="font-size:24px;">📚</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Course Guidance</div>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <script>
+    // Redirect logged-in users
+    redirectIfLoggedIn();
+  </script>
 </body>
 </html>

@@ -21,7 +21,9 @@ import java.io.IOException;
 public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
-    private final UserDetailsService userDetailsService;
+    
+    // Lazy lookup to avoid circular dependency with SecurityConfig
+    private UserDetailsService userDetailsService;
 
     @Override
     protected void doFilterInternal(
@@ -47,6 +49,14 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         final String email = jwtUtil.extractEmail(token);
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            if (userDetailsService == null) {
+                // Fetch from context to resolve circular dependency
+                org.springframework.context.ApplicationContext context = 
+                    org.springframework.web.context.support.WebApplicationContextUtils
+                    .getRequiredWebApplicationContext(request.getServletContext());
+                userDetailsService = context.getBean(UserDetailsService.class);
+            }
+            
             UserDetails userDetails = userDetailsService.loadUserByUsername(email);
             UsernamePasswordAuthenticationToken authToken =
                     new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());

@@ -95,7 +95,14 @@ const api = {
 
     // Career Paths
     getCareerPaths: () => authFetch('/api/career-paths'),
-    getCareerPath: (id) => authFetch(`/api/career-paths/${id}`)
+    getCareerPath: (id) => authFetch(`/api/career-paths/${id}`),
+
+    // Courses
+    getCourseRecommendations: () => authFetch('/api/courses/recommendations'),
+    getAllCourses: (domain) => authFetch('/api/courses' + (domain ? `?domain=${encodeURIComponent(domain)}` : '')),
+
+    // Skill Extract
+    extractSkills: (text) => authFetch('/api/skills/extract', { method: 'POST', body: JSON.stringify({ text }) })
 };
 
 // ===== UI Helpers =====

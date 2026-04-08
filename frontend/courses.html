@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Recommendations — CareerGuide</title>
+  <meta name="description" content="AI-powered course recommendations to fill your skill gaps and advance your career." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="api.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar-brand">🎯 CareerGuide</a>
+    <div class="navbar-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="recommendations.html" class="nav-link">Jobs</a>
+      <a href="courses.html" class="nav-link active">Courses</a>
+      <a href="skill-gap.html" class="nav-link">Skills</a>
+      <a href="career-path.html" class="nav-link">Career Path</a>
+      <a href="profile.html" class="nav-link">Profile</a>
+      <button class="btn-nav-logout" data-logout>Logout</button>
+    </div>
+  </nav>
+
+  <div class="container page-wrapper">
+    <div class="page-header">
+      <h1>📚 Course Recommendations</h1>
+      <p>Courses tailored to your skill gaps — each recommendation explains exactly why it was chosen for you.</p>
+    </div>
+
+    <div id="alert" class="alert alert-error"></div>
+    <div id="loading" class="loading-state"><div class="loading-spinner"></div><p>Matching courses to your skill gaps…</p></div>
+
+    <div id="content" style="display:none;">
+
+      <!-- Summary Banner -->
+      <div class="card card-body mb-24" id="summaryBanner" style="background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(16,185,129,0.06));border:1px solid rgba(99,102,241,0.2);">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div style="font-size:36px;">🎓</div>
+          <div style="flex:1;">
+            <div style="font-size:18px;font-weight:800;color:var(--text-primary);" id="summaryText">Personalised for you</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" id="summarySubtext">Based on your current skill profile and identified gaps</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended Courses -->
+      <div class="section-title mb-8">🌟 Recommended For You</div>
+      <p class="section-subtitle" style="margin-bottom:20px;">Ranked by how many of your missing skills each course covers</p>
+
+      <div id="coursesList" style="display:flex;flex-direction:column;gap:20px;"></div>
+
+      <div id="emptyCourses" class="empty-state" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">No course recommendations yet</div>
+        <div class="empty-desc">Complete your skill assessment and generate job recommendations first, then come back here.</div>
+        <a href="onboarding.html" class="btn btn-primary mt-8">Take Assessment</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    requireOnboarding();
+
+    const LEVEL_COLORS = {
+      'Beginner': 'badge-success',
+      'Intermediate': 'badge-accent',
+      'Advanced': 'badge-danger'
+    };
+    const LEVEL_ICONS = {
+      'Beginner': '🌱',
+      'Intermediate': '⚡',
+      'Advanced': '🔥'
+    };
+
+    async function loadCourses() {
+      try {
+        const courses = await authFetch('/api/courses/recommendations');
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+
+        if (!courses || courses.length === 0) {
+          document.getElementById('emptyCourses').style.display = 'flex';
+          return;
+        }
+
+        document.getElementById('summaryText').textContent =
+          `${courses.length} courses matched to your skill gaps`;
+        document.getElementById('summarySubtext').textContent =
+          `These courses collectively cover ${new Set(courses.flatMap(c => c.matchedMissingSkills || [])).size} of your missing skills`;
+
+        const list = document.getElementById('coursesList');
+        list.innerHTML = courses.map((c, i) => {
+          const levelClass = LEVEL_COLORS[c.level] || 'badge-accent';
+          const levelIcon = LEVEL_ICONS[c.level] || '📘';
+          const matchedBadges = (c.matchedMissingSkills || []).map(s =>
+            `<span class="badge badge-danger">🎯 ${s}</span>`
+          ).join('');
+          const coveredBadges = (c.skillsCovered || [])
+            .filter(s => !(c.matchedMissingSkills || []).includes(s))
+            .map(s => `<span class="badge badge-accent">${s}</span>`)
+            .join('');
+          const score = c.matchScore || 0;
+          const scoreBar = Math.min(100, Math.round((score / 5) * 100));
+
+          return `
+            <div class="job-card">
+              <div class="job-card-header">
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+                    <span style="background:var(--accent-glow);color:var(--accent-light);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">${i+1}</span>
+                    <div class="job-title" style="flex:1;">${c.title}</div>
+                  </div>
+                  <div class="job-company">
+                    ${c.provider} &bull;
+                    <span class="badge badge-accent">${c.domain}</span>
+                    <span class="badge ${levelClass}">${levelIcon} ${c.level}</span>
+                  </div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-size:22px;font-weight:800;color:var(--accent-light);">${score}</div>
+                  <div class="text-sm text-muted">gap fills</div>
+                </div>
+              </div>
+
+              <!-- Relevance Bar -->
+              <div class="progress-container">
+                <div class="progress-label"><span>Gap Coverage</span><span class="sgi-good">${scoreBar}%</span></div>
+                <div class="progress-bar">
+                  <div class="progress-fill good" style="width:${scoreBar}%"></div>
+                </div>
+              </div>
+
+              <p style="font-size:13px;color:var(--text-secondary);margin-top:12px;line-height:1.6;">${c.description}</p>
+
+              <!-- Skills this covers (your gaps) -->
+              ${matchedBadges ? `
+                <div style="margin-top:14px;">
+                  <div class="text-sm font-bold" style="color:var(--danger);margin-bottom:8px;">🎯 Your Gap Skills This Covers</div>
+                  <div class="badges-wrap">${matchedBadges}</div>
+                </div>
+              ` : ''}
+
+              <!-- Other skills covered -->
+              ${coveredBadges ? `
+                <div style="margin-top:12px;">
+                  <div class="text-sm font-bold" style="color:var(--text-secondary);margin-bottom:8px;">📗 Also Covers</div>
+                  <div class="badges-wrap">${coveredBadges}</div>
+                </div>
+              ` : ''}
+
+              <!-- AI Explanation -->
+              <div style="background:var(--bg-input);border-radius:var(--radius-sm);padding:14px;margin-top:16px;font-size:13px;line-height:1.7;color:var(--text-secondary);border-left:3px solid var(--accent);">
+                💡 ${c.explanation}
+              </div>
+
+              <div class="job-card-actions" style="margin-top:16px;">
+                <a href="${c.url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                  🚀 Start Learning
+                </a>
+                <span class="text-sm text-muted">${(c.skillsCovered||[]).length} skill(s) covered</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showAlert('alert', 'Failed to load course recommendations: ' + err.message);
+      }
+    }
+
+    loadCourses();
+  </script>
+</body>
+</html>

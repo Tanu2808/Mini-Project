@@ -11,6 +11,21 @@ import java.util.List;
 public class ApiDtos {
 
     @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class CourseRecommendationResponse {
+        private String id;
+        private String title;
+        private String provider;
+        private String domain;
+        private String description;
+        private String url;
+        private String level;
+        private List<String> skillsCovered;
+        private List<String> matchedMissingSkills;
+        private String explanation;
+        private int matchScore;
+    }
+
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
     public static class RegisterRequest {
         private String fullName;
         private String email;

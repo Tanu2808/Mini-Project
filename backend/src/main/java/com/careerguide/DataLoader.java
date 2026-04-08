@@ -20,6 +20,7 @@ public class DataLoader implements CommandLineRunner {
     private final CareerPathRepository careerPathRepository;
     private final UserRepository userRepository;
     private final UserSkillRepository userSkillRepository;
+    private final CourseRepository courseRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -30,6 +31,7 @@ public class DataLoader implements CommandLineRunner {
         seedSkills();
         seedJobs();
         seedCareerPaths();
+        seedCourses();
         seedTestUser();
         System.out.println("✅ Database seeded successfully!");
     }
@@ -82,6 +84,7 @@ public class DataLoader implements CommandLineRunner {
             {"Epidemiology", "Research", "Healthcare"},
             {"Medical Imaging", "Diagnostics", "Healthcare"},
             {"Health Informatics", "Informatics", "Healthcare"},
+            {"Medical Writing", "Communication", "Healthcare"},
             // Design
             {"Figma", "Tool", "Design"},
             {"Adobe XD", "Tool", "Design"},
@@ -296,6 +299,160 @@ public class DataLoader implements CommandLineRunner {
                 .skillSequence(List.of("Python", "SQL", "Statistics", "R", "Data Visualization",
                         "Machine Learning", "Feature Engineering", "Deep Learning",
                         "TensorFlow", "Model Deployment", "Spark"))
+                .build());
+    }
+
+    private void seedCourses() {
+        // Information Technology
+        saveCourse("Python for Everybody", "Coursera (University of Michigan)",
+            "Information Technology",
+            "Learn Python from scratch with hands-on exercises covering data structures and file I/O.",
+            "https://www.coursera.org/specializations/python",
+            "Beginner",
+            List.of("Python", "REST APIs", "SQL"));
+
+        saveCourse("Full-Stack Web Development with React", "Coursera (HK University)",
+            "Information Technology",
+            "Build full-stack web applications using React, Node.js, and MongoDB.",
+            "https://www.coursera.org/specializations/full-stack-react",
+            "Intermediate",
+            List.of("JavaScript", "React", "Node.js", "REST APIs", "MongoDB"));
+
+        saveCourse("Docker & Kubernetes: The Complete Guide", "Udemy",
+            "Information Technology",
+            "Master containerization and orchestration with Docker and Kubernetes in production.",
+            "https://www.udemy.com/course/docker-and-kubernetes-the-complete-guide/",
+            "Intermediate",
+            List.of("Docker", "Kubernetes", "DevOps", "CI/CD", "Cloud AWS"));
+
+        saveCourse("Machine Learning Specialization", "Coursera (Stanford/DeepLearning.AI)",
+            "Information Technology",
+            "Comprehensive ML course covering supervised learning, neural networks, and deployment.",
+            "https://www.coursera.org/specializations/machine-learning-introduction",
+            "Intermediate",
+            List.of("Machine Learning", "Python", "Statistics", "Feature Engineering"));
+
+        saveCourse("Spring Boot Microservices", "Udemy",
+            "Information Technology",
+            "Design and implement production-ready microservices with Spring Boot and Docker.",
+            "https://www.udemy.com/course/microservices-with-spring-boot-and-spring-cloud/",
+            "Advanced",
+            List.of("Spring Boot", "Microservices", "Java", "Docker", "REST APIs"));
+
+        saveCourse("AWS Cloud Practitioner Essentials", "AWS Training",
+            "Information Technology",
+            "Build foundational understanding of AWS Cloud concepts, services, and security.",
+            "https://aws.amazon.com/training/course-descriptions/cloud-practitioner-essentials/",
+            "Beginner",
+            List.of("Cloud AWS", "DevOps", "System Design", "Cybersecurity"));
+
+        // Data Science
+        saveCourse("Data Science Professional Certificate", "Coursera (IBM)",
+            "Data Science",
+            "Hands-on data science with Python, SQL, Jupyter, and machine learning tools.",
+            "https://www.coursera.org/professional-certificates/ibm-data-science",
+            "Beginner",
+            List.of("Python", "SQL", "Statistics", "Data Visualization", "Machine Learning"));
+
+        saveCourse("Deep Learning Specialization", "Coursera (DeepLearning.AI)",
+            "Data Science",
+            "Master deep learning techniques including CNNs, RNNs, and optimization algorithms.",
+            "https://www.coursera.org/specializations/deep-learning",
+            "Advanced",
+            List.of("Deep Learning", "TensorFlow", "PyTorch", "Machine Learning", "Python"));
+
+        saveCourse("Tableau for Data Science", "Udemy",
+            "Data Science",
+            "Learn to build impactful dashboards and data stories with Tableau.",
+            "https://www.udemy.com/course/tableau10/",
+            "Beginner",
+            List.of("Tableau", "Data Visualization", "Statistics", "Power BI"));
+
+        saveCourse("Big Data with Apache Spark", "edX (Berkeley)",
+            "Data Science",
+            "Process large-scale datasets using Apache Spark and distributed computing.",
+            "https://www.edx.org/course/big-data-analysis-with-apache-spark",
+            "Advanced",
+            List.of("Spark", "Big Data", "Python", "SQL", "Feature Engineering"));
+
+        // Business & Finance
+        saveCourse("Financial Analysis & Valuation", "Coursera (Wharton)",
+            "Business & Finance",
+            "Learn financial statement analysis, DCF modeling, and corporate valuation techniques.",
+            "https://www.coursera.org/learn/financial-analysis",
+            "Intermediate",
+            List.of("Financial Analysis", "Excel", "Accounting", "Risk Management"));
+
+        saveCourse("Project Management Professional (PMP) Prep", "Udemy",
+            "Business & Finance",
+            "Complete PMP exam preparation covering all PMBOK 7th edition domains.",
+            "https://www.udemy.com/course/pmp-pmbok6-36-pdus/",
+            "Intermediate",
+            List.of("Project Management", "Agile", "Scrum", "Risk Management", "Business Strategy"));
+
+        saveCourse("Data Analysis with Excel & Power BI", "Coursera (Microsoft)",
+            "Business & Finance",
+            "Transform raw data into insights using Excel pivot tables and Power BI dashboards.",
+            "https://www.coursera.org/professional-certificates/microsoft-power-bi-data-analyst",
+            "Beginner",
+            List.of("Excel", "Power BI", "Data Analysis", "Tableau"));
+
+        // Healthcare
+        saveCourse("Health Informatics on FHIR", "Coursera (Johns Hopkins)",
+            "Healthcare",
+            "Understand how FHIR standards and EHR systems modernize clinical data exchange.",
+            "https://www.coursera.org/learn/fhir",
+            "Intermediate",
+            List.of("Health Informatics", "Healthcare IT", "Medical Coding", "Patient Care"));
+
+        saveCourse("Clinical Research Fundamentals", "edX (Harvard)",
+            "Healthcare",
+            "Core concepts of clinical trial design, IRB processes, and regulatory compliance.",
+            "https://www.edx.org/course/clinical-research-fundamentals",
+            "Beginner",
+            List.of("Clinical Research", "Epidemiology", "Pharmacology", "Medical Writing"));
+
+        saveCourse("Medical Coding (CPC Certification Prep)", "AAPC Online",
+            "Healthcare",
+            "Prepare for the CPC certification with ICD-10, CPT, and HCPCS coding systems.",
+            "https://www.aapc.com/training/medical-coding-course.aspx",
+            "Beginner",
+            List.of("Medical Coding", "Healthcare IT", "Patient Care"));
+
+        // Design
+        saveCourse("Google UX Design Professional Certificate", "Coursera (Google)",
+            "Design",
+            "Complete UX design process from research and wireframing to prototyping in Figma.",
+            "https://www.coursera.org/professional-certificates/google-ux-design",
+            "Beginner",
+            List.of("UI/UX Design", "Figma", "Wireframing", "Prototyping", "User Research"));
+
+        saveCourse("Advanced Figma: Design Systems & Components", "Udemy",
+            "Design",
+            "Build scalable design systems, component libraries, and auto layouts in Figma.",
+            "https://www.udemy.com/course/figma-ux-ui-design-user-experience-tutorial-course/",
+            "Advanced",
+            List.of("Figma", "UI/UX Design", "Adobe XD", "Prototyping"));
+
+        saveCourse("Motion Design with Adobe After Effects", "LinkedIn Learning",
+            "Design",
+            "Create professional motion graphics and animations for digital media and advertising.",
+            "https://www.linkedin.com/learning/after-effects-essential-training",
+            "Intermediate",
+            List.of("Motion Design", "Adobe Illustrator", "Graphic Design"));
+    }
+
+    private void saveCourse(String title, String provider, String domain,
+                            String description, String url, String level,
+                            List<String> skills) {
+        courseRepository.save(Course.builder()
+                .title(title)
+                .provider(provider)
+                .domain(domain)
+                .description(description)
+                .url(url)
+                .level(level)
+                .skillsCovered(skills)
                 .build());
     }
 

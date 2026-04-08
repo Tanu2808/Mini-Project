@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — CareerGuide</title>
+  <meta name="description" content="View and manage your career profile, skills, and resume skill extraction." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="api.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar-brand">🎯 CareerGuide</a>
+    <div class="navbar-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="recommendations.html" class="nav-link">Jobs</a>
+      <a href="courses.html" class="nav-link">Courses</a>
+      <a href="skill-gap.html" class="nav-link">Skills</a>
+      <a href="career-path.html" class="nav-link">Career Path</a>
+      <a href="profile.html" class="nav-link active">Profile</a>
+      <button class="btn-nav-logout" data-logout>Logout</button>
+    </div>
+  </nav>
+
+  <div class="container page-wrapper">
+    <div class="page-header">
+      <h1>👤 My Profile</h1>
+      <p>Your career profile, current skills, and resume-based skill extraction</p>
+    </div>
+
+    <div id="alert" class="alert alert-error"></div>
+    <div id="successAlert" class="alert alert-success"></div>
+    <div id="loading" class="loading-state"><div class="loading-spinner"></div><p>Loading your profile…</p></div>
+
+    <div id="content" style="display:none;">
+      <div class="grid-2" style="align-items:start; gap:32px;">
+
+        <!-- Profile Info Card -->
+        <div>
+          <div class="card card-body mb-24">
+            <div style="display:flex;align-items:center;gap:20px;margin-bottom:24px;">
+              <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;">👤</div>
+              <div>
+                <div class="section-title" id="profileName">—</div>
+                <div class="text-sm text-muted" id="profileEmail">—</div>
+                <div class="mt-8"><span class="badge badge-accent" id="profileDomain">—</span></div>
+              </div>
+            </div>
+            <div class="stats-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="stat-card">
+                <div class="stat-value success" id="skillCountStat">0</div>
+                <div class="stat-label">Skills Profiled</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value accent" id="avgProfStat">0%</div>
+                <div class="stat-label">Avg Proficiency</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Skills Table -->
+          <div class="card card-body">
+            <div class="section-title mb-16">🧠 Current Skills</div>
+            <div id="skillsTable"></div>
+            <div id="noSkillsMsg" class="empty-state" style="display:none;">
+              <div class="empty-icon">📋</div>
+              <div class="empty-title">No skills yet</div>
+              <div class="empty-desc">Complete the onboarding quiz to build your skill profile.</div>
+              <a href="onboarding.html" class="btn btn-primary mt-8">Take Assessment</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+          <!-- Resume Skill Extractor -->
+          <div class="card card-body mb-24">
+            <div class="section-title mb-8">📄 Extract Skills from Resume / Text</div>
+            <p class="section-subtitle" style="margin-bottom:16px;">Paste your resume or any career-related text. AI will extract skills automatically.</p>
+            <textarea id="resumeText"
+              placeholder="Paste your resume text, LinkedIn summary, or any professional description here…"
+              style="width:100%;min-height:160px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;color:var(--text-primary);font-size:13px;resize:vertical;font-family:inherit;"></textarea>
+            <button id="extractBtn" class="btn btn-primary mt-12" onclick="extractSkills()" style="width:100%;">
+              🔍 Extract Skills with AI
+            </button>
+            <div id="extractedResults" style="display:none;margin-top:16px;">
+              <div class="section-title mb-8" style="font-size:14px;">Extracted Skills</div>
+              <div id="extractedSkillsList" class="badges-wrap"></div>
+              <button id="addExtractedBtn" class="btn btn-success mt-12" style="width:100%;" onclick="addExtractedSkills()">
+                ➕ Add These Skills to Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Retake Onboarding -->
+          <div class="card card-body">
+            <div class="section-title mb-8">🔄 Retake Assessment</div>
+            <p class="section-subtitle" style="margin-bottom:16px;">Update your skill ratings if your proficiency has improved.</p>
+            <a href="onboarding.html" class="btn btn-secondary" style="width:100%;text-align:center;text-decoration:none;">
+              📝 Retake Skill Assessment
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    requireOnboarding();
+
+    let extractedSkills = [];
+
+    async function loadProfile() {
+      try {
+        const profile = await api.getProfile();
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+
+        document.getElementById('profileName').textContent = profile.fullName || getUserName();
+        document.getElementById('profileEmail').textContent = profile.email || '';
+        document.getElementById('profileDomain').textContent = profile.domain || 'General';
+
+        const skills = profile.skills || [];
+        document.getElementById('skillCountStat').textContent = skills.length;
+
+        if (skills.length > 0) {
+          const avg = skills.reduce((s, sk) => s + parseFloat(sk.proficiencyWeight || 0), 0) / skills.length;
+          document.getElementById('avgProfStat').textContent = Math.round(avg * 100) + '%';
+
+          const sorted = [...skills].sort((a, b) => parseFloat(b.proficiencyWeight) - parseFloat(a.proficiencyWeight));
+          document.getElementById('skillsTable').innerHTML = `
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border);">
+                  <th style="text-align:left;padding:8px 4px;color:var(--text-secondary);font-weight:600;">Skill</th>
+                  <th style="text-align:left;padding:8px 4px;color:var(--text-secondary);font-weight:600;">Domain</th>
+                  <th style="text-align:right;padding:8px 4px;color:var(--text-secondary);font-weight:600;">Proficiency</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sorted.map(sk => {
+                  const pct = Math.round(parseFloat(sk.proficiencyWeight || 0) * 100);
+                  const color = pct >= 70 ? 'var(--success)' : pct >= 40 ? 'var(--warning)' : 'var(--accent)';
+                  return `
+                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                      <td style="padding:10px 4px;font-weight:600;">${sk.skillName}</td>
+                      <td style="padding:10px 4px;"><span class="badge badge-accent">${sk.domain || '—'}</span></td>
+                      <td style="padding:10px 4px;text-align:right;">
+                        <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;">
+                          <div style="width:80px;background:var(--bg-input);border-radius:4px;height:6px;">
+                            <div style="width:${pct}%;background:${color};height:6px;border-radius:4px;"></div>
+                          </div>
+                          <span style="color:${color};font-weight:700;min-width:36px;">${pct}%</span>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+        } else {
+          document.getElementById('skillsTable').style.display = 'none';
+          document.getElementById('noSkillsMsg').style.display = 'block';
+        }
+      } catch (err) {
+        document.getElementById('loading').style.display = 'none';
+        showAlert('alert', 'Failed to load profile: ' + err.message);
+      }
+    }
+
+    async function extractSkills() {
+      const text = document.getElementById('resumeText').value.trim();
+      if (!text) {
+        showAlert('alert', 'Please paste some text to analyze.');
+        return;
+      }
+
+      const btn = document.getElementById('extractBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Extracting skills…';
+      document.getElementById('extractedResults').style.display = 'none';
+
+      try {
+        const data = await authFetch('/api/skills/extract', {
+          method: 'POST',
+          body: JSON.stringify({ text })
+        });
+
+        extractedSkills = data.skills || [];
+
+        if (extractedSkills.length === 0) {
+          showAlert('alert', 'No known skills found in the provided text. Try more technical terms.');
+        } else {
+          document.getElementById('extractedResults').style.display = 'block';
+          document.getElementById('extractedSkillsList').innerHTML = extractedSkills.map(s =>
+            `<span class="badge badge-accent" title="${s.domain} · ${s.category}">✨ ${s.skillName}</span>`
+          ).join('');
+        }
+      } catch (err) {
+        showAlert('alert', 'Extraction failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 Extract Skills with AI';
+      }
+    }
+
+    async function addExtractedSkills() {
+      if (!extractedSkills.length) return;
+
+      const btn = document.getElementById('addExtractedBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Adding skills…';
+
+      try {
+        // Fetch current skills first
+        const profile = await api.getProfile();
+        const existingSkills = (profile.skills || []).map(s => ({
+          skillName: s.skillName,
+          proficiencyWeight: s.proficiencyWeight
+        }));
+
+        // Merge extracted skills (default proficiency 0.6 if new)
+        const existingNames = new Set(existingSkills.map(s => s.skillName.toLowerCase()));
+        const newSkills = extractedSkills.filter(s => !existingNames.has(s.skillName.toLowerCase()));
+        const merged = [
+          ...existingSkills,
+          ...newSkills.map(s => ({ skillName: s.skillName, proficiencyWeight: 0.6 }))
+        ];
+
+        await api.updateSkills(merged);
+        showAlert('successAlert', `Added ${newSkills.length} new skill(s) to your profile!`, 'success');
+        document.getElementById('extractedResults').style.display = 'none';
+        document.getElementById('resumeText').value = '';
+        await loadProfile();
+      } catch (err) {
+        showAlert('alert', 'Failed to update skills: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '➕ Add These Skills to Profile';
+      }
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>
