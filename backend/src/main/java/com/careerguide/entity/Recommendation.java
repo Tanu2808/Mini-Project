@@ -35,8 +35,21 @@ public class Recommendation {
     @Column(name = "sgi_score", precision = 4, scale = 3)
     private BigDecimal sgiScore;
 
+    /** Cosine SGI alias — kept for backward compatibility. */
     @Column(name = "final_score", precision = 4, scale = 3)
     private BigDecimal finalScore;
+
+    /** Raw collaborative-filtering score from the AI service. */
+    @Column(name = "cf_score", precision = 4, scale = 3)
+    private BigDecimal cfScore;
+
+    /** Hybrid = 0.6 * sgiScore + 0.4 * cfScore (primary ranking score). */
+    @Column(name = "hybrid_score", precision = 4, scale = 3)
+    private BigDecimal hybridScore;
+
+    /** Number of similar users found during CF computation. */
+    @Column(name = "similar_user_count")
+    private Integer similarUserCount;
 
     @Type(JsonType.class)
     @Column(name = "matched_skills", columnDefinition = "json")

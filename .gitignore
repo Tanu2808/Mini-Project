@@ -1,0 +1,43 @@
+# ── Build outputs ──────────────────────────────────────────────────────────
+backend/target/
+*.class
+*.jar
+*.war
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+ai-service/venv/
+ai-service/.venv/
+*.egg-info/
+dist/
+build/
+
+# ── Large data files (download manually — see README "Running Experiments") ─
+ai-service/data/linkedin_jobs.csv
+ai-service/data/onet_skills.csv
+ai-service/data/Skills.txt
+
+# Generated pipeline outputs (reproducible — not committed)
+ai-service/data/processed_jobs.json
+ai-service/data/user_profiles.json
+ai-service/data/evaluation_results.json
+ai-service/data/eval_chart.png
+ai-service/models/tfidf_vectorizer.pkl
+
+# ── IDE / OS ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/settings.json
+*.iml
+.DS_Store
+Thumbs.db
+
+# ── Secrets ───────────────────────────────────────────────────────────────
+.env
+*.env.local
+
+# ── Logs ──────────────────────────────────────────────────────────────────
+*.log
+logs/

@@ -1,0 +1,105 @@
+version: "3.9"
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  CareerGuide — Docker Compose
+#  Services: mysql | ai-service | backend | frontend
+#
+#  Quick start:
+#    docker-compose up --build
+#
+#  Data pipeline (run once after containers are up):
+#    docker-compose exec ai-service python data_pipeline.py --input data/ --output data/
+# ══════════════════════════════════════════════════════════════════════════════
+
+services:
+
+  # ── MySQL 8.0 ──────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: careerguide-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: careerguide
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ── Python Flask AI Microservice ───────────────────────────────────────────
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: careerguide-ai
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount data and models directories so the pipeline output persists
+      - ./ai-service/data:/app/data
+      - ./ai-service/models:/app/models
+    environment:
+      FLASK_ENV: production
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ── Spring Boot Backend ────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: careerguide-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/careerguide?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      APP_AI_SERVICE_URL: http://ai-service:5000
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-CareerGuideJwtSecretKey2024SuperSecureBase64EncodedString12345678901234567890}
+      APP_CORS_ORIGINS: http://localhost:3000,http://localhost:8080
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "java", "-cp", "app.jar", "org.springframework.boot.loader.JarLauncher", "--management.endpoint.health.enabled=true"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ── Vanilla JS Frontend (served by nginx) ─────────────────────────────────
+  frontend:
+    image: nginx:alpine
+    container_name: careerguide-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+
+# ── Named volumes ──────────────────────────────────────────────────────────
+volumes:
+  mysql_data:
+    driver: local

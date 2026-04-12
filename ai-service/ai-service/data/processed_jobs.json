@@ -1,0 +1,2978 @@
+[
+  {
+    "job_id": "syn-it-001",
+    "title": "Senior Java Developer",
+    "company": "TechCorp India",
+    "domain": "Information Technology",
+    "required_skills": [
+      {
+        "name": "Microservices",
+        "tfidf_weight": 0.304972
+      },
+      {
+        "name": "REST APIs",
+        "tfidf_weight": 0.304972
+      },
+      {
+        "name": "Git",
+        "tfidf_weight": 0.282643
+      },
+      {
+        "name": "Docker",
+        "tfidf_weight": 0.264399
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.213282
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.203745
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.203745
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.203745
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.203745
+      },
+      {
+        "name": "Java",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "Spring Boot",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.33376,
+      0.33376,
+      0.304972,
+      0.304972,
+      0.304972,
+      0.304972,
+      0.282643,
+      0.264399,
+      0.213282,
+      0.203745,
+      0.197124,
+      0.197124,
+      0.197124,
+      0.180122,
+      0.139156,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-it-002",
+    "title": "Full Stack Engineer",
+    "company": "InnovateTech",
+    "domain": "Information Technology",
+    "required_skills": [
+      {
+        "name": "REST APIs",
+        "tfidf_weight": 0.41047
+      },
+      {
+        "name": "Git",
+        "tfidf_weight": 0.380417
+      },
+      {
+        "name": "Docker",
+        "tfidf_weight": 0.355861
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.287062
+      },
+      {
+        "name": "Java",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "JavaScript",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "React",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "TypeScript",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.41047,
+      0.41047,
+      0.41047,
+      0.380417,
+      0.355861,
+      0.287062,
+      0.265314,
+      0.265314,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-it-003",
+    "title": "DevOps Engineer",
+    "company": "CloudBase Systems",
+    "domain": "Information Technology",
+    "required_skills": [
+      {
+        "name": "Cloud Azure",
+        "tfidf_weight": 0.37179
+      },
+      {
+        "name": "DevOps",
+        "tfidf_weight": 0.354206
+      },
+      {
+        "name": "Kubernetes",
+        "tfidf_weight": 0.354206
+      },
+      {
+        "name": "Cloud AWS",
+        "tfidf_weight": 0.299958
+      },
+      {
+        "name": "Git",
+        "tfidf_weight": 0.299958
+      },
+      {
+        "name": "Docker",
+        "tfidf_weight": 0.280596
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.237537
+      },
+      {
+        "name": "CI/CD",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "Linux",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.37179,
+      0.354206,
+      0.354206,
+      0.354206,
+      0.299958,
+      0.299958,
+      0.299958,
+      0.280596,
+      0.237537,
+      0.2092,
+      0.191156,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-it-004",
+    "title": "Machine Learning Engineer",
+    "company": "AI Ventures",
+    "domain": "Information Technology",
+    "required_skills": [
+      {
+        "name": "Feature Engineering",
+        "tfidf_weight": 0.242166
+      },
+      {
+        "name": "Model Deployment",
+        "tfidf_weight": 0.242166
+      },
+      {
+        "name": "Cloud AWS",
+        "tfidf_weight": 0.205077
+      },
+      {
+        "name": "Cloud Azure",
+        "tfidf_weight": 0.205077
+      },
+      {
+        "name": "Deep Learning",
+        "tfidf_weight": 0.205077
+      },
+      {
+        "name": "TensorFlow",
+        "tfidf_weight": 0.205077
+      },
+      {
+        "name": "Machine Learning",
+        "tfidf_weight": 0.19184
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.162401
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.154751
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.087311
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.087311
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.087311
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.087311
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.270376,
+      0.242166,
+      0.242166,
+      0.242166,
+      0.242166,
+      0.242166,
+      0.242166,
+      0.221279,
+      0.221279,
+      0.205077,
+      0.205077,
+      0.205077,
+      0.205077,
+      0.205077,
+      0.205077,
+      0.19184,
+      0.19184,
+      0.162401,
+      0.154751,
+      0.143027,
+      0.143027,
+      0.143027,
+      0.143027,
+      0.106693,
+      0.087311,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-it-005",
+    "title": "Backend Python Developer",
+    "company": "DataStream",
+    "domain": "Information Technology",
+    "required_skills": [
+      {
+        "name": "Microservices",
+        "tfidf_weight": 0.306053
+      },
+      {
+        "name": "REST APIs",
+        "tfidf_weight": 0.306053
+      },
+      {
+        "name": "Git",
+        "tfidf_weight": 0.283644
+      },
+      {
+        "name": "Docker",
+        "tfidf_weight": 0.265335
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.224618
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.214038
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.110853
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.110853
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.110853
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "Redis",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.379344,
+      0.334942,
+      0.334942,
+      0.306053,
+      0.306053,
+      0.306053,
+      0.283644,
+      0.265335,
+      0.224618,
+      0.214038,
+      0.197822,
+      0.18076,
+      0.139649,
+      0.110853,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-it-006",
+    "title": "Cloud Solutions Architect",
+    "company": "NexGen Cloud",
+    "domain": "Information Technology",
+    "required_skills": [
+      {
+        "name": "Cloud Azure",
+        "tfidf_weight": 0.412549
+      },
+      {
+        "name": "DevOps",
+        "tfidf_weight": 0.345654
+      },
+      {
+        "name": "Kubernetes",
+        "tfidf_weight": 0.345654
+      },
+      {
+        "name": "Microservices",
+        "tfidf_weight": 0.315841
+      },
+      {
+        "name": "Cloud AWS",
+        "tfidf_weight": 0.292716
+      },
+      {
+        "name": "Docker",
+        "tfidf_weight": 0.273822
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.211006
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.211006
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.211006
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.211006
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.412549,
+      0.362814,
+      0.345654,
+      0.345654,
+      0.345654,
+      0.315841,
+      0.292716,
+      0.273822,
+      0.211006,
+      0.186541,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-fin-001",
+    "title": "Financial Analyst",
+    "company": "ValuePro Finance",
+    "domain": "Finance",
+    "required_skills": [
+      {
+        "name": "Accounting",
+        "tfidf_weight": 0.291902
+      },
+      {
+        "name": "Financial Analysis",
+        "tfidf_weight": 0.266725
+      },
+      {
+        "name": "Risk Management",
+        "tfidf_weight": 0.266725
+      },
+      {
+        "name": "Project Management",
+        "tfidf_weight": 0.247196
+      },
+      {
+        "name": "Power BI",
+        "tfidf_weight": 0.23124
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.217749
+      },
+      {
+        "name": "Excel",
+        "tfidf_weight": 0.217749
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.202744
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.202744
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.330598,
+      0.291902,
+      0.290421,
+      0.266725,
+      0.266725,
+      0.266725,
+      0.247196,
+      0.247196,
+      0.23124,
+      0.23124,
+      0.23124,
+      0.217749,
+      0.217749,
+      0.202744,
+      0.172402,
+      0.172402,
+      0.172402,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-fin-002",
+    "title": "Project Manager",
+    "company": "GlobalOps",
+    "domain": "Finance",
+    "required_skills": [
+      {
+        "name": "Agile",
+        "tfidf_weight": 0.322407
+      },
+      {
+        "name": "Project Management",
+        "tfidf_weight": 0.322407
+      },
+      {
+        "name": "Business Strategy",
+        "tfidf_weight": 0.294599
+      },
+      {
+        "name": "Risk Management",
+        "tfidf_weight": 0.294599
+      },
+      {
+        "name": "Excel",
+        "tfidf_weight": 0.240505
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "Scrum",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.384803,
+      0.322407,
+      0.322407,
+      0.322407,
+      0.294599,
+      0.294599,
+      0.294599,
+      0.294599,
+      0.273029,
+      0.240505,
+      0.173995,
+      0.173995,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-fin-003",
+    "title": "Business Analyst",
+    "company": "Synergy Corp",
+    "domain": "Finance",
+    "required_skills": [
+      {
+        "name": "Agile",
+        "tfidf_weight": 0.278202
+      },
+      {
+        "name": "Project Management",
+        "tfidf_weight": 0.278202
+      },
+      {
+        "name": "Business Strategy",
+        "tfidf_weight": 0.254207
+      },
+      {
+        "name": "Risk Management",
+        "tfidf_weight": 0.235594
+      },
+      {
+        "name": "Power BI",
+        "tfidf_weight": 0.220387
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.207529
+      },
+      {
+        "name": "Excel",
+        "tfidf_weight": 0.207529
+      },
+      {
+        "name": "Financial Analysis",
+        "tfidf_weight": 0.196391
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.155896
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.155896
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.278202,
+      0.278202,
+      0.278202,
+      0.278202,
+      0.278202,
+      0.254207,
+      0.254207,
+      0.235594,
+      0.235594,
+      0.235594,
+      0.220387,
+      0.220387,
+      0.220387,
+      0.207529,
+      0.207529,
+      0.196391,
+      0.155896,
+      0.150138,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-fin-004",
+    "title": "Risk Manager",
+    "company": "SafeguardBank",
+    "domain": "Finance",
+    "required_skills": [
+      {
+        "name": "Accounting",
+        "tfidf_weight": 0.322101
+      },
+      {
+        "name": "Financial Analysis",
+        "tfidf_weight": 0.294319
+      },
+      {
+        "name": "Risk Management",
+        "tfidf_weight": 0.294319
+      },
+      {
+        "name": "Project Management",
+        "tfidf_weight": 0.27277
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.240277
+      },
+      {
+        "name": "Excel",
+        "tfidf_weight": 0.240277
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.180495
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.180495
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.364801,
+      0.322101,
+      0.322101,
+      0.320467,
+      0.294319,
+      0.294319,
+      0.294319,
+      0.27277,
+      0.27277,
+      0.240277,
+      0.240277,
+      0.180495,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-fin-005",
+    "title": "Strategy Consultant",
+    "company": "McKinsight",
+    "domain": "Finance",
+    "required_skills": [
+      {
+        "name": "Business Strategy",
+        "tfidf_weight": 0.269396
+      },
+      {
+        "name": "Financial Analysis",
+        "tfidf_weight": 0.269396
+      },
+      {
+        "name": "Power BI",
+        "tfidf_weight": 0.233555
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.219929
+      },
+      {
+        "name": "Excel",
+        "tfidf_weight": 0.219929
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.16521
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.16521
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.309461,
+      0.294825,
+      0.293329,
+      0.269396,
+      0.269396,
+      0.269396,
+      0.269396,
+      0.249671,
+      0.233555,
+      0.233555,
+      0.233555,
+      0.219929,
+      0.219929,
+      0.174128,
+      0.174128,
+      0.174128,
+      0.16521,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-fin-006",
+    "title": "Data Analyst Business",
+    "company": "Insights360",
+    "domain": "Finance",
+    "required_skills": [
+      {
+        "name": "Tableau",
+        "tfidf_weight": 0.392041
+      },
+      {
+        "name": "Power BI",
+        "tfidf_weight": 0.310568
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.292449
+      },
+      {
+        "name": "Excel",
+        "tfidf_weight": 0.292449
+      },
+      {
+        "name": "Financial Analysis",
+        "tfidf_weight": 0.276754
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.272296
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.272296
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.250525
+      },
+      {
+        "name": "Business Strategy",
+        "tfidf_weight": 0.196083
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.392041,
+      0.310568,
+      0.310568,
+      0.310568,
+      0.292449,
+      0.292449,
+      0.276754,
+      0.272296,
+      0.250525,
+      0.231545,
+      0.231545,
+      0.196083,
+      0.163455,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-hc-001",
+    "title": "Clinical Research Associate",
+    "company": "MedResearch Labs",
+    "domain": "Healthcare",
+    "required_skills": [
+      {
+        "name": "Pharmacology",
+        "tfidf_weight": 0.309857
+      },
+      {
+        "name": "Epidemiology",
+        "tfidf_weight": 0.283132
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.262401
+      },
+      {
+        "name": "Patient Care",
+        "tfidf_weight": 0.262401
+      },
+      {
+        "name": "Medical Coding",
+        "tfidf_weight": 0.245464
+      },
+      {
+        "name": "Medical Imaging",
+        "tfidf_weight": 0.231143
+      },
+      {
+        "name": "Medical Writing",
+        "tfidf_weight": 0.231143
+      },
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.207796
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.32524,
+      0.309857,
+      0.309857,
+      0.309857,
+      0.283132,
+      0.262401,
+      0.262401,
+      0.262401,
+      0.262401,
+      0.245464,
+      0.245464,
+      0.231143,
+      0.207796,
+      0.183007,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-hc-002",
+    "title": "Health Informatics Specialist",
+    "company": "DigiHealth",
+    "domain": "Healthcare",
+    "required_skills": [
+      {
+        "name": "Health Informatics",
+        "tfidf_weight": 0.298888
+      },
+      {
+        "name": "Healthcare IT",
+        "tfidf_weight": 0.273108
+      },
+      {
+        "name": "Patient Care",
+        "tfidf_weight": 0.253112
+      },
+      {
+        "name": "Medical Coding",
+        "tfidf_weight": 0.236774
+      },
+      {
+        "name": "Medical Imaging",
+        "tfidf_weight": 0.22296
+      },
+      {
+        "name": "Medical Writing",
+        "tfidf_weight": 0.22296
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.190998
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.098921
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.098921
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.098921
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.421247,
+      0.298888,
+      0.298888,
+      0.298888,
+      0.273108,
+      0.253112,
+      0.253112,
+      0.253112,
+      0.236774,
+      0.236774,
+      0.22296,
+      0.190998,
+      0.176528,
+      0.176528,
+      0.131684,
+      0.098921,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-hc-003",
+    "title": "Medical Coder",
+    "company": "ClaimsPro",
+    "domain": "Healthcare",
+    "required_skills": [
+      {
+        "name": "Medical Imaging",
+        "tfidf_weight": 0.408721
+      },
+      {
+        "name": "Medical Writing",
+        "tfidf_weight": 0.408721
+      },
+      {
+        "name": "Healthcare IT",
+        "tfidf_weight": 0.324849
+      },
+      {
+        "name": "Patient Care",
+        "tfidf_weight": 0.301065
+      },
+      {
+        "name": "Medical Coding",
+        "tfidf_weight": 0.281631
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.408721,
+      0.355513,
+      0.355513,
+      0.324849,
+      0.301065,
+      0.301065,
+      0.301065,
+      0.281631,
+      0.281631,
+      0.209972,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-hc-004",
+    "title": "Pharmacovigilance Scientist",
+    "company": "PharmaWatch",
+    "domain": "Healthcare",
+    "required_skills": [
+      {
+        "name": "Pharmacology",
+        "tfidf_weight": 0.388536
+      },
+      {
+        "name": "Epidemiology",
+        "tfidf_weight": 0.355024
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.32903
+      },
+      {
+        "name": "Medical Coding",
+        "tfidf_weight": 0.289835
+      },
+      {
+        "name": "Medical Imaging",
+        "tfidf_weight": 0.289835
+      },
+      {
+        "name": "Medical Writing",
+        "tfidf_weight": 0.289835
+      },
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.260559
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.388536,
+      0.388536,
+      0.388536,
+      0.355024,
+      0.32903,
+      0.32903,
+      0.289835,
+      0.260559,
+      0.229476,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-hc-005",
+    "title": "Chief Medical Informatics Officer",
+    "company": "HealthNet",
+    "domain": "Healthcare",
+    "required_skills": [
+      {
+        "name": "Health Informatics",
+        "tfidf_weight": 0.280519
+      },
+      {
+        "name": "Healthcare IT",
+        "tfidf_weight": 0.256324
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.237556
+      },
+      {
+        "name": "Patient Care",
+        "tfidf_weight": 0.237556
+      },
+      {
+        "name": "Medical Coding",
+        "tfidf_weight": 0.222222
+      },
+      {
+        "name": "Medical Imaging",
+        "tfidf_weight": 0.209258
+      },
+      {
+        "name": "Medical Writing",
+        "tfidf_weight": 0.209258
+      },
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.188121
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.092841
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.092841
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.092841
+      },
+      {
+        "name": "Git",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.294445,
+      0.280519,
+      0.280519,
+      0.280519,
+      0.280519,
+      0.256324,
+      0.237556,
+      0.237556,
+      0.237556,
+      0.237556,
+      0.222222,
+      0.222222,
+      0.209258,
+      0.188121,
+      0.165679,
+      0.165679,
+      0.165679,
+      0.151389,
+      0.123591,
+      0.092841,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-hc-006",
+    "title": "Epidemiologist",
+    "company": "PublicHealth Institute",
+    "domain": "Healthcare",
+    "required_skills": [
+      {
+        "name": "Epidemiology",
+        "tfidf_weight": 0.355232
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.329223
+      },
+      {
+        "name": "Statistics",
+        "tfidf_weight": 0.329223
+      },
+      {
+        "name": "Medical Coding",
+        "tfidf_weight": 0.307972
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.290005
+      },
+      {
+        "name": "Medical Imaging",
+        "tfidf_weight": 0.290005
+      },
+      {
+        "name": "Medical Writing",
+        "tfidf_weight": 0.290005
+      },
+      {
+        "name": "Financial Analysis",
+        "tfidf_weight": 0.274441
+      },
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.260712
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.217851
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.217851
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.355232,
+      0.329223,
+      0.329223,
+      0.329223,
+      0.307972,
+      0.307972,
+      0.290005,
+      0.290005,
+      0.274441,
+      0.260712,
+      0.217851,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-des-001",
+    "title": "Senior UI/UX Designer",
+    "company": "DesignLab",
+    "domain": "Design",
+    "required_skills": [
+      {
+        "name": "Adobe XD",
+        "tfidf_weight": 0.271016
+      },
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.24764
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tfidf_weight": 0.229509
+      },
+      {
+        "name": "Prototyping",
+        "tfidf_weight": 0.229509
+      },
+      {
+        "name": "Wireframing",
+        "tfidf_weight": 0.229509
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.205062
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.205062
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.205062
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.205062
+      },
+      {
+        "name": "Figma",
+        "tfidf_weight": 0.202169
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.181748
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.271016,
+      0.271016,
+      0.271016,
+      0.271016,
+      0.271016,
+      0.24764,
+      0.24764,
+      0.229509,
+      0.229509,
+      0.229509,
+      0.205062,
+      0.202169,
+      0.202169,
+      0.202169,
+      0.202169,
+      0.202169,
+      0.181748,
+      0.160066,
+      0.160066,
+      0.14626,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-des-002",
+    "title": "Product Designer",
+    "company": "Innovate UX",
+    "domain": "Design",
+    "required_skills": [
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.278087
+      },
+      {
+        "name": "Prototyping",
+        "tfidf_weight": 0.257726
+      },
+      {
+        "name": "Wireframing",
+        "tfidf_weight": 0.257726
+      },
+      {
+        "name": "Figma",
+        "tfidf_weight": 0.227025
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.204093
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.185783
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.185783
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.185783
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.185783
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.344681,
+      0.304336,
+      0.304336,
+      0.304336,
+      0.278087,
+      0.257726,
+      0.257726,
+      0.227025,
+      0.227025,
+      0.227025,
+      0.227025,
+      0.227025,
+      0.204093,
+      0.185783,
+      0.179746,
+      0.164243,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-des-003",
+    "title": "Graphic Designer",
+    "company": "CreativeHub",
+    "domain": "Design",
+    "required_skills": [
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.284105
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.284105
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tfidf_weight": 0.267487
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.267487
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.267487
+      },
+      {
+        "name": "Adobe XD",
+        "tfidf_weight": 0.22652
+      },
+      {
+        "name": "Figma",
+        "tfidf_weight": 0.199536
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.284105,
+      0.267487,
+      0.267487,
+      0.267487,
+      0.267487,
+      0.267487,
+      0.267487,
+      0.267487,
+      0.267487,
+      0.267487,
+      0.22652,
+      0.199536,
+      0.199536,
+      0.199536,
+      0.199536,
+      0.199536,
+      0.157982,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-des-004",
+    "title": "Motion Designer",
+    "company": "AnimatePro",
+    "domain": "Design",
+    "required_skills": [
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.261197
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.261197
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tfidf_weight": 0.259497
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.259497
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.259497
+      },
+      {
+        "name": "Adobe XD",
+        "tfidf_weight": 0.219754
+      },
+      {
+        "name": "Figma",
+        "tfidf_weight": 0.193576
+      },
+      {
+        "name": "Git",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.261197,
+      0.259497,
+      0.259497,
+      0.259497,
+      0.259497,
+      0.259497,
+      0.259497,
+      0.259497,
+      0.259497,
+      0.259497,
+      0.219754,
+      0.193576,
+      0.193576,
+      0.193576,
+      0.193576,
+      0.193576,
+      0.153263,
+      0.153263,
+      0.153263,
+      0.140044,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-des-005",
+    "title": "UX Researcher",
+    "company": "ResearchFirst",
+    "domain": "Design",
+    "required_skills": [
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.286872
+      },
+      {
+        "name": "Prototyping",
+        "tfidf_weight": 0.265868
+      },
+      {
+        "name": "Wireframing",
+        "tfidf_weight": 0.265868
+      },
+      {
+        "name": "Figma",
+        "tfidf_weight": 0.234197
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.210541
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.191653
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.191653
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.191653
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.191653
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.355571,
+      0.313951,
+      0.313951,
+      0.286872,
+      0.265868,
+      0.265868,
+      0.234197,
+      0.234197,
+      0.234197,
+      0.234197,
+      0.234197,
+      0.210541,
+      0.191653,
+      0.185425,
+      0.185425,
+      0.169431,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-des-006",
+    "title": "Design Systems Lead",
+    "company": "SystemCraft",
+    "domain": "Design",
+    "required_skills": [
+      {
+        "name": "Adobe XD",
+        "tfidf_weight": 0.293967
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tfidf_weight": 0.248945
+      },
+      {
+        "name": "Prototyping",
+        "tfidf_weight": 0.248945
+      },
+      {
+        "name": "Wireframing",
+        "tfidf_weight": 0.248945
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.222427
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.222427
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.222427
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.222427
+      },
+      {
+        "name": "Figma",
+        "tfidf_weight": 0.219289
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.293967,
+      0.293967,
+      0.293967,
+      0.293967,
+      0.293967,
+      0.248945,
+      0.248945,
+      0.248945,
+      0.222427,
+      0.219289,
+      0.219289,
+      0.219289,
+      0.219289,
+      0.219289,
+      0.173621,
+      0.173621,
+      0.129516,
+      0.122565,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-ds-001",
+    "title": "Data Scientist",
+    "company": "DataMinds",
+    "domain": "Data Science",
+    "required_skills": [
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.306521
+      },
+      {
+        "name": "Feature Engineering",
+        "tfidf_weight": 0.306521
+      },
+      {
+        "name": "Statistics",
+        "tfidf_weight": 0.259576
+      },
+      {
+        "name": "Deep Learning",
+        "tfidf_weight": 0.242821
+      },
+      {
+        "name": "Machine Learning",
+        "tfidf_weight": 0.242821
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.205558
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.195876
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.171764
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.171764
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.306521,
+      0.306521,
+      0.306521,
+      0.306521,
+      0.306521,
+      0.306521,
+      0.259576,
+      0.242821,
+      0.242821,
+      0.242821,
+      0.205558,
+      0.195876,
+      0.181036,
+      0.181036,
+      0.171764,
+      0.127799,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-ds-002",
+    "title": "ML Research Engineer",
+    "company": "AI Research Labs",
+    "domain": "Data Science",
+    "required_skills": [
+      {
+        "name": "Deep Learning",
+        "tfidf_weight": 0.282352
+      },
+      {
+        "name": "Statistics",
+        "tfidf_weight": 0.282352
+      },
+      {
+        "name": "TensorFlow",
+        "tfidf_weight": 0.282352
+      },
+      {
+        "name": "Machine Learning",
+        "tfidf_weight": 0.264126
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.223595
+      },
+      {
+        "name": "Clinical Research",
+        "tfidf_weight": 0.132059
+      },
+      {
+        "name": "User Research",
+        "tfidf_weight": 0.132059
+      },
+      {
+        "name": "PyTorch",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.372255,
+      0.333416,
+      0.304658,
+      0.304658,
+      0.282352,
+      0.282352,
+      0.282352,
+      0.282352,
+      0.264126,
+      0.264126,
+      0.223595,
+      0.196921,
+      0.132059,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-ds-003",
+    "title": "Data Engineer",
+    "company": "PipelinePro",
+    "domain": "Data Science",
+    "required_skills": [
+      {
+        "name": "Cloud AWS",
+        "tfidf_weight": 0.375878
+      },
+      {
+        "name": "Cloud Azure",
+        "tfidf_weight": 0.375878
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.308286
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.308286
+      },
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.308286
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.297658
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.283637
+      },
+      {
+        "name": "Graphic Design",
+        "tfidf_weight": 0.16003
+      },
+      {
+        "name": "Motion Design",
+        "tfidf_weight": 0.16003
+      },
+      {
+        "name": "System Design",
+        "tfidf_weight": 0.16003
+      },
+      {
+        "name": "UI/UX Design",
+        "tfidf_weight": 0.16003
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "Spark",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.375878,
+      0.375878,
+      0.375878,
+      0.308286,
+      0.297658,
+      0.283637,
+      0.262149,
+      0.262149,
+      0.239538,
+      0.239538,
+      0.185059,
+      0.16003,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-ds-004",
+    "title": "NLP Engineer",
+    "company": "LinguaTech",
+    "domain": "Data Science",
+    "required_skills": [
+      {
+        "name": "Deep Learning",
+        "tfidf_weight": 0.33291
+      },
+      {
+        "name": "TensorFlow",
+        "tfidf_weight": 0.33291
+      },
+      {
+        "name": "Machine Learning",
+        "tfidf_weight": 0.311421
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.263631
+      },
+      {
+        "name": "NLP",
+        "tfidf_weight": 0.05
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.438911,
+      0.393117,
+      0.33291,
+      0.33291,
+      0.33291,
+      0.311421,
+      0.311421,
+      0.263631,
+      0.173199,
+      0.163904,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-ds-005",
+    "title": "Business Intelligence Analyst",
+    "company": "InsightBI",
+    "domain": "Data Science",
+    "required_skills": [
+      {
+        "name": "Data Visualization",
+        "tfidf_weight": 0.336559
+      },
+      {
+        "name": "Tableau",
+        "tfidf_weight": 0.336559
+      },
+      {
+        "name": "Statistics",
+        "tfidf_weight": 0.285014
+      },
+      {
+        "name": "Power BI",
+        "tfidf_weight": 0.266616
+      },
+      {
+        "name": "Big Data",
+        "tfidf_weight": 0.233761
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.233761
+      },
+      {
+        "name": "SQL",
+        "tfidf_weight": 0.215071
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.336559,
+      0.336559,
+      0.336559,
+      0.336559,
+      0.285014,
+      0.266616,
+      0.266616,
+      0.266616,
+      0.233761,
+      0.215071,
+      0.198777,
+      0.198777,
+      0.198777,
+      0.181632,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "job_id": "syn-ds-006",
+    "title": "Computer Vision Engineer",
+    "company": "VisionAI",
+    "domain": "Data Science",
+    "required_skills": [
+      {
+        "name": "Model Deployment",
+        "tfidf_weight": 0.29064
+      },
+      {
+        "name": "Deep Learning",
+        "tfidf_weight": 0.246127
+      },
+      {
+        "name": "TensorFlow",
+        "tfidf_weight": 0.246127
+      },
+      {
+        "name": "Machine Learning",
+        "tfidf_weight": 0.23024
+      },
+      {
+        "name": "Python",
+        "tfidf_weight": 0.194908
+      },
+      {
+        "name": "Data Analysis",
+        "tfidf_weight": 0.121178
+      },
+      {
+        "name": "Financial Analysis",
+        "tfidf_weight": 0.121178
+      },
+      {
+        "name": "R",
+        "tfidf_weight": 0.05
+      }
+    ],
+    "description_vector": [
+      0.324497,
+      0.29064,
+      0.29064,
+      0.29064,
+      0.29064,
+      0.265572,
+      0.265572,
+      0.246127,
+      0.246127,
+      0.246127,
+      0.23024,
+      0.23024,
+      0.194908,
+      0.171657,
+      0.171657,
+      0.12805,
+      0.121178,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+]

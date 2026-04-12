@@ -94,7 +94,13 @@ public class ApiDtos {
         private String domain;
         private BigDecimal sgiScore;
         private BigDecimal finalScore;
+        /** Cosine-only SGI score (content-based component). */
+        private BigDecimal cfScore;
+        /** Hybrid score = 0.6 * sgiScore + 0.4 * cfScore. */
+        private BigDecimal hybridScore;
         private BigDecimal confidenceScore;
+        /** Number of similar users used in the CF computation. */
+        private Integer similarUserCount;
         private List<String> matchedSkills;
         private List<MissingSkillDto> missingSkills;
         private String explanation;
@@ -132,5 +138,27 @@ public class ApiDtos {
         private double overallReadinessScore;
         private List<RecommendationResponse> topRecommendations;
         private List<UserSkillDto> userSkills;
+    }
+
+    /** Request body for POST /api/interactions. */
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class InteractionRequest {
+        /** The job or course ID the user interacted with. */
+        private String jobId;
+        /** VIEW | APPLY | COMPLETE_COURSE */
+        private String interactionType;
+        /** Optional: time spent in seconds. */
+        private Integer durationSeconds;
+    }
+
+    /** Lightweight response for a logged interaction. */
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class InteractionResponse {
+        private Long id;
+        private String userId;
+        private String jobId;
+        private String interactionType;
+        private String timestamp;
+        private boolean sgiRefreshTriggered;
     }
 }

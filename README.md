@@ -1,6 +1,6 @@
 # 🎯 CareerGuide — AI-Powered Career Guidance System
 
-> AI-driven skill gap analysis, job matching, and career path guidance using Spring Boot, Flask, and vanilla JavaScript.
+> AI-driven skill gap analysis, job matching, and career path guidance using Spring Boot, Flask, and Vanilla JavaScript.
 
 ---
 
@@ -21,42 +21,41 @@
 ## System Architecture
 
 ```
-Frontend (HTML/CSS/JS)  ──→  Spring Boot (port 8080)  ──→  Flask AI Service (port 5000)
-                                        │                           │
-                                        ↓                           ↓
-                                   MySQL Database           Skills Ontology JSON
+Frontend (Vanilla JS/HTML/CSS)  ──→  Spring Boot (port 8080)  ──→  Flask AI Service (port 5000)
+                                              │                             │
+                                              ↓                             ↓
+                                       H2 / MySQL DB              TF-IDF models + O*NET JSON
 ```
 
-**Frontend**: Vanilla HTML5 + CSS3 + JavaScript (no framework)  
+**Frontend**: Vanilla HTML5 + CSS3 + JavaScript (no framework, 9 pages)  
 **Backend**: Spring Boot 3.2.4, Java 17, Spring Security (JWT), JPA  
-**AI Service**: Flask 2.x + scikit-learn + spaCy (cosine similarity SGI)  
-**Database**: MySQL 8.x
+**AI Service**: Flask 3.x + scikit-learn (TF-IDF + NearestNeighbors CF) + spaCy  
+**Database**: H2 in-memory (local dev) / MySQL 8.0 (Docker)  
+**Containerisation**: Docker Compose (4 services: mysql, ai-service, backend, frontend-nginx)
 
 ---
 
 ## What Was Added / Fixed
 
-### Gaps Filled
-| # | What Was Missing | What Was Implemented |
+### Gaps Filled (Paper–Code Alignment)
+| # | Paper Claim | Implementation |
 |---|---|---|
-| 1 | `Course` entity/recommendations | `Course` entity, `CourseRepository`, `CourseService`, `CourseController` |
-| 2 | Course seeding | 19 courses across 5 domains seeded in `DataLoader` |
-| 3 | `Medical Writing` skill missing | Added to skill seed data |
-| 4 | `profile.html` page | Full profile page with skill table + resume AI extractor |
-| 5 | `courses.html` page | Course recommendation page with AI explanations |
-| 6 | Skill extraction endpoint | `POST /api/skills/extract` (proxies to Flask) |
-| 7 | CORS too restrictive | Updated to `allowedOriginPatterns("*")` for local dev |
-| 8 | Nav bar missing links | Added Courses + Profile to all 7 HTML pages |
-| 9 | `index.html` was blank | Added landing page with demo credentials |
+| 1 | Course entity/recommendations | `Course` entity, `CourseService`, `CourseController` seeded with 19 courses |
+| 2 | spaCy NER skill extraction | spaCy NER + pattern matching against ontology in `/extract-skills` |
+| 3 | TF-IDF from real job descriptions | `data_pipeline.py` builds `TfidfVectorizer(max_features=5000)` from LinkedIn CSV |
+| 4 | Hybrid = cosine SGI + CF | `NearestNeighbors(k=10, metric='cosine')` on `user_profiles.json`; `0.6×cosine + 0.4×CF` |
+| 5 | O*NET skills ontology | `build_onet_ontology.py` reads O*NET 28.0 Skills.txt |
+| 6 | Evaluation metrics | `evaluate.py` computes P@5, R@5, MAP, SGI MAE, Cold-start P@5 |
+| 7 | Docker Compose (4 services) | `docker-compose.yml` + Dockerfiles for ai-service and backend |
+| 8 | User interaction logging | `UserInteraction` entity, `POST /api/interactions`, async SGI refresh |
+| 9 | Frontend framework | Vanilla JS (no React migration — paper updated to reflect actual stack) |
 
-### Already Working (Validated)
-- ✅ JWT register/login, BCrypt, session-less auth
-- ✅ Onboarding quiz → skill vector → recommendation generation
-- ✅ SGI computation via cosine similarity (Flask)
-- ✅ Job recommendations with explanations
-- ✅ Skill gap view (RSL ranking)
+### Already Working
+- ✅ JWT register/login, BCrypt, stateless auth
+- ✅ Onboarding quiz → skill vector → recommendations
+- ✅ SGI computation (cosine SGI via Flask `/analyze-gap`)
 - ✅ Career path stepper
-- ✅ 30 jobs + 60+ skills seeded across 5 domains
+- ✅ 30 jobs + 60+ skills across 5 domains (seeded)
 - ✅ Test user pre-seeded
 
 ---
@@ -134,11 +133,37 @@ mvn spring-boot:run
 
 ### Terminal 3: Open Frontend
 ```bash
-# Simply open frontend/index.html in your browser
-# OR serve with a simple HTTP server:
-cd frontend
-python -m http.server 5500
-# Then open http://localhost:5500/index.html
+# Open directly in browser:
+open frontend/index.html
+
+# OR serve with a simple HTTP server (avoids CORS for file://)
+cd frontend && python -m http.server 5500
+# → open http://localhost:5500/index.html
+```
+
+---
+
+## 🐳 Docker Compose (All 4 Services)
+
+```bash
+# Build and start all services
+docker-compose up --build
+
+# Access:
+#   Frontend  → http://localhost:3000
+#   Backend   → http://localhost:8080
+#   AI Service→ http://localhost:5000/health
+
+# After startup, run the data pipeline inside the container:
+docker-compose exec ai-service python data_pipeline.py --input data/ --output data/
+```
+
+> **First run note**: MySQL takes ~30 s to initialise. The backend will retry automatically.
+
+### Optional environment overrides (`.env` file at repo root)
+```env
+MYSQL_ROOT_PASSWORD=mysecretpw
+APP_JWT_SECRET=yourbase64secret
 ```
 
 ---
@@ -158,6 +183,55 @@ All configured in `backend/src/main/resources/application.properties`:
 
 ---
 
+## 🔬 Running Experiments
+
+These steps reproduce the evaluation metrics reported in the paper.
+
+### Step 1 — Download Real Data (required for paper-replicable metrics)
+
+| Dataset | Source | Save as |
+|---|---|---|
+| LinkedIn Job Postings 2024 | [Kaggle — arshkon/linkedin-job-postings](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) | `ai-service/data/linkedin_jobs.csv` |
+| O*NET 28.0 Skills DB | [onetcenter.org/database.html](https://www.onetcenter.org/database.html) → Skills.txt | `ai-service/data/onet_skills.csv` |
+
+> If these files are absent the pipeline runs with **synthetic fallback data** and prints a clear warning.  
+> Metrics on synthetic data will **not** match paper claims.
+
+### Step 2 — Build the O*NET Ontology (optional, replaces skills_ontology.json)
+```bash
+cd ai-service
+source venv/bin/activate
+python build_onet_ontology.py --skills data/Skills.txt --output skills_ontology.json
+```
+
+### Step 3 — Run the Data Pipeline
+```bash
+cd "Mini Project"   # repo root
+python ai-service/data_pipeline.py --input ai-service/data/ --output ai-service/data/
+# Produces:
+#   ai-service/data/processed_jobs.json    (TF-IDF weighted job records)
+#   ai-service/data/user_profiles.json     (500 synthetic profiles + Jaccard ground truth)
+#   ai-service/models/tfidf_vectorizer.pkl (fitted TF-IDF vectorizer)
+```
+
+### Step 4 — Start Flask Service
+```bash
+cd ai-service && source venv/bin/activate && python app.py
+```
+
+### Step 5 — Run Evaluation
+```bash
+python ai-service/evaluate.py
+# Prints Precision@5, Recall@5, MAP, SGI MAE, Cold-start P@5
+# Saves: ai-service/data/evaluation_results.json
+#         ai-service/data/eval_chart.png
+```
+
+> To reproduce paper metrics, real LinkedIn + O*NET data must be used (Step 1).
+> Run `python ai-service/evaluate.py` to see the actual measured values.
+
+---
+
 ## Database
 
 ### Schema (auto-created by Hibernate)
@@ -169,7 +243,8 @@ All configured in `backend/src/main/resources/application.properties`:
 | `jobs` | Job listings — id, title, company, domain, required_skills (JSON) |
 | `courses` | Course catalog — id, title, provider, domain, level, skills_covered (JSON), url |
 | `user_skills` | User ↔ Skill proficiency mapping — user_id, skill_id, proficiency_weight (0.0–1.0) |
-| `recommendations` | Computed job recommendations — user_id, job_id, sgi_score, matched/missing skills, explanation |
+| `recommendations` | Computed recommendations — sgi_score, cf_score, hybrid_score, matched/missing skills |
+| `user_interactions` | VIEW / APPLY / COMPLETE_COURSE events (drives async SGI refresh) |
 | `career_paths` | Career path roadmaps — title, domain, skill_sequence (JSON) |
 
 ### Seeded Data (auto-loaded on first run)
@@ -186,61 +261,68 @@ All configured in `backend/src/main/resources/application.properties`:
 ```
 Mini Project/
 ├── README.md
-├── frontend/                   # Vanilla HTML + CSS + JS
-│   ├── index.html              # Landing page
-│   ├── login.html              # Authentication
-│   ├── register.html           # User registration
-│   ├── onboarding.html         # Skill assessment quiz
-│   ├── dashboard.html          # Main dashboard
-│   ├── recommendations.html    # Job recommendations (SGI)
-│   ├── courses.html            # Course recommendations ← NEW
-│   ├── skill-gap.html          # Skill gap analysis (RSL)
-│   ├── career-path.html        # Career path stepper
-│   ├── profile.html            # User profile + resume extractor ← NEW
-│   ├── api.js                  # Shared API utility (JWT inject)
-│   └── style.css               # Global dark theme stylesheet
+├── docker-compose.yml              # 4-service Docker Compose
+├── nginx.conf                      # Nginx reverse-proxy config
+├── frontend/                       # Vanilla HTML5 + CSS3 + JavaScript
+│   ├── index.html                  # Landing page
+│   ├── login.html / register.html
+│   ├── onboarding.html             # Skill assessment
+│   ├── dashboard.html              # Main dashboard
+│   ├── recommendations.html        # Hybrid job recommendations
+│   ├── courses.html
+│   ├── skill-gap.html
+│   ├── career-path.html
+│   ├── profile.html
+│   ├── api.js                      # Shared API utility (JWT inject)
+│   └── style.css
 │
-├── backend/                    # Spring Boot
+├── backend/                        # Spring Boot 3.2.4 / Java 17
+│   ├── Dockerfile                  # Multi-stage Maven → JRE image
 │   ├── pom.xml
 │   └── src/main/java/com/careerguide/
 │       ├── CareerGuidanceApplication.java
-│       ├── DataLoader.java             # Seeds DB on startup
+│       ├── DataLoader.java
 │       ├── config/
-│       │   ├── AppConfig.java          # RestTemplate bean
-│       │   ├── SecurityConfig.java     # JWT + CORS config
+│       │   ├── AppConfig.java          # RestTemplate + @EnableAsync
+│       │   ├── SecurityConfig.java     # JWT + CORS
 │       │   └── GlobalExceptionHandler.java
 │       ├── controller/
 │       │   ├── AuthController.java
-│       │   ├── UserController.java     # +/api/skills/extract ← NEW
+│       │   ├── UserController.java
 │       │   ├── OnboardingController.java
 │       │   ├── SgiController.java
-│       │   ├── RecommendationController.java
+│       │   ├── RecommendationController.java  # +POST /api/interactions
 │       │   ├── JobController.java
 │       │   ├── CareerPathController.java
-│       │   └── CourseController.java   ← NEW
-│       ├── service/
-│       │   ├── AuthService.java
-│       │   ├── UserService.java
-│       │   ├── OnboardingService.java
-│       │   ├── SgiService.java
-│       │   ├── RecommendationService.java
-│       │   ├── JobService.java
-│       │   ├── CareerPathService.java
-│       │   ├── CourseService.java      ← NEW
-│       │   └── SkillExtractionService.java ← NEW
+│       │   └── CourseController.java
 │       ├── entity/
-│       │   ├── User.java, Skill.java, Job.java
-│       │   ├── UserSkill.java, Recommendation.java
-│       │   ├── CareerPath.java
-│       │   └── Course.java             ← NEW
-│       ├── repository/        (all JPA repositories)
-│       ├── dto/ApiDtos.java   (+CourseRecommendationResponse) ← UPDATED
-│       └── security/JwtUtil.java, JwtAuthFilter.java
+│       │   ├── User, Skill, Job, Course, CareerPath
+│       │   ├── UserSkill, Recommendation    # +cfScore, hybridScore
+│       │   └── UserInteraction              # VIEW/APPLY/COMPLETE_COURSE
+│       ├── service/
+│       │   ├── SgiService.java              # +async SGI recomputation
+│       │   ├── RecommendationService.java   # +hybrid_score parsing
+│       │   └── ...
+│       ├── dto/ApiDtos.java                 # +InteractionRequest/Response
+│       └── resources/
+│           ├── application.properties       # H2 / local dev
+│           └── application-docker.properties # MySQL / Docker
 │
-└── ai-service/                 # Flask Python
-    ├── app.py                  # /extract-skills, /analyze-gap, /recommend
+└── ai-service/                     # Flask 3.x / Python 3.11
+    ├── Dockerfile                  # Python slim + gunicorn
+    ├── app.py                      # /analyze-gap /recommend /health (TF-IDF + CF)
+    ├── data_pipeline.py            # TF-IDF builder + synthetic user profiles
+    ├── evaluate.py                 # P@5, R@5, MAP, SGI MAE evaluation
+    ├── build_onet_ontology.py      # O*NET 28.0 ontology builder
     ├── requirements.txt
-    └── skills_ontology.json    # ~100+ skills knowledge base
+    ├── skills_ontology.json        # Legacy fallback knowledge base
+    ├── data/                       # Pipeline outputs (gitignored large files)
+    │   ├── processed_jobs.json
+    │   ├── user_profiles.json
+    │   ├── evaluation_results.json
+    │   └── eval_chart.png
+    └── models/
+        └── tfidf_vectorizer.pkl
 ```
 
 ---
@@ -292,8 +374,14 @@ Mini Project/
 | Method | Path | Input | Output |
 |--------|------|-------|--------|
 | POST | `/extract-skills` | `{text}` | `{skills_found: [{name, category, domain, confidence}]}` |
-| POST | `/analyze-gap` | `{user_skills, job_requirements}` | `{sgi_score, matched_skills, missing_skills_ranked}` |
-| POST | `/recommend` | `{user_id, user_skills, all_jobs, all_users}` | `{recommendations: [{job_id, sgi_score, explanation, ...}]}` |
+| POST | `/analyze-gap` | `{user_skills, job_requirements, job_id?}` | `{sgi_score, matched_skills, missing_skills_ranked, confidence_score}` |
+| POST | `/recommend` | `{user_id, user_skills, all_jobs?}` | `{recommendations: [{job_id, sgi_score, cf_score, hybrid_score, explanation, similar_user_count, ...}]}` |
+| GET  | `/health` | — | `{status, tfidf_loaded, profiles_loaded, cf_enabled, model_version}` |
+
+### Interactions (Task 4)
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/interactions` | Log VIEW / APPLY / COMPLETE_COURSE; triggers async SGI refresh on course completion |
 
 ---
 

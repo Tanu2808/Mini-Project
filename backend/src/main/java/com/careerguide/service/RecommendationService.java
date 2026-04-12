@@ -80,6 +80,7 @@ public class RecommendationService {
         ResponseEntity<Map> response = restTemplate.postForEntity(
                 aiServiceUrl + "/recommend", entity, Map.class);
 
+        @SuppressWarnings("unchecked")
         List<Map<String, Object>> recsList = (List<Map<String, Object>>) response.getBody().get("recommendations");
 
         // Delete old recommendations for user
@@ -92,11 +93,22 @@ public class RecommendationService {
             Job job = jobRepository.findById(jobId).orElse(null);
             if (job == null) continue;
 
-            double sgiRaw = ((Number) rec.get("sgi_score")).doubleValue();
-            double finalRaw = ((Number) rec.get("final_score")).doubleValue();
-            double confRaw = ((Number) rec.get("confidence_score")).doubleValue();
+            double sgiRaw   = ((Number) rec.get("sgi_score")).doubleValue();
+            double finalRaw  = rec.containsKey("hybrid_score")
+                    ? ((Number) rec.get("hybrid_score")).doubleValue()
+                    : ((Number) rec.get("final_score")).doubleValue();
+            double cfRaw     = rec.containsKey("cf_score")
+                    ? ((Number) rec.get("cf_score")).doubleValue()
+                    : finalRaw;
+            double hybridRaw = finalRaw;
+            double confRaw   = ((Number) rec.get("confidence_score")).doubleValue();
+            int similarCount = rec.containsKey("similar_user_count")
+                    ? ((Number) rec.get("similar_user_count")).intValue()
+                    : 0;
 
+            @SuppressWarnings("unchecked")
             List<String> matched = (List<String>) rec.get("matched_skills");
+            @SuppressWarnings("unchecked")
             List<Map<String, Object>> missingRaw = (List<Map<String, Object>>) rec.get("missing_skills");
             List<Recommendation.MissingSkill> missing = missingRaw == null ? List.of() :
                 missingRaw.stream().map(ms -> new Recommendation.MissingSkill(
@@ -111,7 +123,10 @@ public class RecommendationService {
                     .job(job)
                     .sgiScore(BigDecimal.valueOf(sgiRaw).setScale(3, RoundingMode.HALF_UP))
                     .finalScore(BigDecimal.valueOf(finalRaw).setScale(3, RoundingMode.HALF_UP))
+                    .cfScore(BigDecimal.valueOf(cfRaw).setScale(3, RoundingMode.HALF_UP))
+                    .hybridScore(BigDecimal.valueOf(hybridRaw).setScale(3, RoundingMode.HALF_UP))
                     .confidenceScore(BigDecimal.valueOf(confRaw).setScale(3, RoundingMode.HALF_UP))
+                    .similarUserCount(similarCount)
                     .matchedSkills(matched)
                     .missingSkills(missing)
                     .explanation(explanation)
@@ -164,7 +179,10 @@ public class RecommendationService {
                 .domain(r.getJob().getDomain())
                 .sgiScore(r.getSgiScore())
                 .finalScore(r.getFinalScore())
+                .cfScore(r.getCfScore())
+                .hybridScore(r.getHybridScore() != null ? r.getHybridScore() : r.getFinalScore())
                 .confidenceScore(r.getConfidenceScore())
+                .similarUserCount(r.getSimilarUserCount())
                 .matchedSkills(r.getMatchedSkills())
                 .missingSkills(missing)
                 .explanation(r.getExplanation())
